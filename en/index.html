@@ -87,11 +87,11 @@
         <div class="about">
           <img class="about__photo" src="../media/portrait.webp" width="600" height="790" alt="Yi-Ting Lu in the snow with king penguins, making a peace sign" loading="lazy" decoding="async">
           <div class="prose">
-            <p>I am a senior in Civil Engineering at National Taiwan University, doing undergraduate research in computational mechanics in <strong>Prof. Chuin-Shan Chen's group</strong>. During the group's 2026 summer CAE internship, I worked with Dr. Ting-Ju Wei to implement the orientation-aware deep material network (ODMN) as an Abaqus UMAT and used it to simulate cup drawing of AA6022-T4 aluminum sheet.</p>
+            <p>I am a senior in Civil Engineering at National Taiwan University. Since June 2025 I have been an undergraduate research assistant in computational mechanics in <strong>Prof. Chuin-Shan Chen's group</strong> (CMMAi Lab), and I joined the CAE summer internship in both 2025 and 2026. In the 2026 internship I worked with Dr. Ting-Ju Wei to implement the orientation-aware deep material network (ODMN) as an Abaqus UMAT and used it to simulate cup drawing of AA6022-T4 aluminum sheet.</p>
             <p>The difficulty is that rolled sheet is not equally strong in every direction. The classical von Mises model assumes it is, so it cannot capture this difference. Full-field crystal plasticity is accurate, but a forming analysis would have to run it at every integration point, which is far too expensive. ODMN sits between the two: a small network represents the whole grain aggregate and keeps the orientation information, while running much faster.</p>
-            <p>My part covers the finite element model, contact setup, convergence tuning, the UMAT interface and post-processing. I am now extending the same approach to dual-phase steel and to steels with TWIP/TRIP phase transformation.</p>
+            <p>My part covers the finite element model, contact setup, convergence tuning, the UMAT interface and post-processing. I am now extending the same approach to dual-phase steel and to steels with TWIP/TRIP phase transformation. I have also written my own Python finite element code for viscoelastic materials and run thermal-expansion simulations of a 3D IC package.</p>
             <ul class="tags" aria-label="Research interests">
-              <li>Crystal plasticity</li><li>Deep material networks (ODMN)</li><li>Sheet metal forming</li><li>Cup drawing and earing</li><li>Texture and RVE reconstruction</li><li>Abaqus UMAT</li><li>DAMASK</li>
+              <li>Crystal plasticity</li><li>Deep material networks (ODMN)</li><li>Sheet metal forming</li><li>Cup drawing and earing</li><li>Texture and RVE reconstruction</li><li>Abaqus UMAT</li><li>DAMASK</li><li>Python FEM</li>
             </ul>
           </div>
         </div>
@@ -104,13 +104,13 @@
         <header class="section__head section__head--wide">
           <p class="section__num">02</p>
           <h2 id="research-h">Research</h2>
-          <p class="section__lede">Starting from measured texture data, I build representative volume elements (RVEs), train ODMNs, and embed them in finite element forming analyses. The projects below follow that pipeline.</p>
+          <p class="section__lede">Starting from measured texture data, I build representative volume elements (RVEs), train ODMNs, and embed them in finite element forming analyses. The first four projects follow that pipeline; the last one is a thermal-expansion simulation of a 3D IC package.</p>
         </header>
 
         <!-- Project 1: FE-ODMN cup drawing -->
         <article class="project project--wide" id="r-feodmn">
           <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 CAE summer internship</span> <span class="badge badge--soft">Under review, Acta Materialia</span></p>
+            <p class="project__venue"><span class="badge">2026 CAE summer internship</span> <span class="badge badge--soft">Under review, Acta Materialia</span> <a class="badge badge--soft" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv preprint</a></p>
             <h3>FE-ODMN: two-scale simulation of AA6022-T4 cup drawing</h3>
             <p>Benchmarked against the AA6022-T4 cup-drawing experiments of Barrett &amp; Knezevic (2019), the ODMN serves as a crystal-plasticity surrogate embedded in Abaqus/Standard through a Fortran UMAT, covering all three steps: drawing, tool removal and springback. The r-values were not fitted. They are predicted directly from the texture.</p>
             <ul class="metrics">
@@ -188,8 +188,30 @@
           </div>
         </article>
 
+        <!-- Project 5: 3D IC thermal expansion -->
+        <article class="project project--wide" id="r-3dic">
+          <div class="project__body">
+            <p class="project__venue"><span class="badge">2026 · Paper reproduction</span></p>
+            <h3>Thermal-expansion simulation of a 3D IC package</h3>
+            <p>Following the equivalent-modeling and sub-modeling study of Cheng et al. (2020, IEEE Access), I rebuilt a stacked 3D IC assembly in Abaqus: stacked dies, through-silicon vias (TSVs), underfill, microbumps and an interposer. I built the macroscopic assembly model and mesh, ran thermal-expansion simulations and inspected the strain field in assembly and section views. I also completed the microscale material-model training for the project.</p>
+          </div>
+          <div class="project__media project__media--below">
+            <figure>
+              <img src="../media/3dic-strain.webp" width="1600" height="503" alt="Abaqus thermal-expansion results for a 3D IC: the stacked assembly on the left and a section view on the right, colored by maximum principal strain" loading="lazy" decoding="async">
+              <figcaption><span class="figno">Fig. 5</span> My Abaqus results. Left: the full assembly. Right: a section view. Color shows maximum principal strain (E, Max. Principal, dimensionless), peaking at about 1.75×10⁻³ in this case.</figcaption>
+            </figure>
+          </div>
+        </article>
+
         <h3 class="subhead">Other projects</h3>
         <div class="cards">
+          <article class="card">
+            <div class="card__body">
+              <p class="card__meta">Research · CMMAi Lab</p>
+              <h4>Python finite element code for viscoelastic materials</h4>
+              <p>I wrote a Python finite element code with a Prony-series viscoelastic model, built an Abaqus reference model, and compared the stress-relaxation response under ramp-and-hold loading.</p>
+            </div>
+          </article>
           <article class="card">
             <div class="card__body">
               <p class="card__meta">Operations research final project · CIE 5015</p>
@@ -225,16 +247,16 @@
         <div>
           <div class="tabs" role="tablist" aria-label="Publication type">
             <button role="tab" aria-selected="true" aria-controls="pub-journal" id="tab-journal">Journal articles <span>1</span></button>
-            <button role="tab" aria-selected="false" aria-controls="pub-conf" id="tab-conf" tabindex="-1">Conferences and posters <span>2</span></button>
+            <button role="tab" aria-selected="false" aria-controls="pub-conf" id="tab-conf" tabindex="-1">Conferences and posters <span>3</span></button>
           </div>
           <div role="tabpanel" id="pub-journal" aria-labelledby="tab-journal" tabindex="0">
             <ol class="pubs" reversed>
               <li class="pub">
                 <button class="pub__fig" type="button" data-full="../media/fe-odmn-result.webp" aria-label="Enlarge: FE-ODMN cup-drawing results"><img class="pub__thumb" width="560" height="350" src="../media/fe-odmn-result.webp" alt="" loading="lazy" decoding="async"></button>
                 <div>
-                  <p class="pub__title">FE&ndash;ODMN: a two-scale crystal-plasticity framework for digital twins of AA6022-T4 aluminium sheet deep drawing</p>
+                  <p class="pub__title">FE-ODMN: A two-scale crystal-plasticity framework for AA6022-T4 aluminum sheet deep drawing</p>
                   <p class="pub__authors">T.-J. Wei, G.-C. Li, <b>Y.-T. Lu</b>, C.-S. Chen</p>
-                  <p class="pub__venue"><i>Acta Materialia</i> · 2026 <span class="pill">Under review</span></p>
+                  <p class="pub__venue"><a href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv:2611.38842</a> · 2026 · submitted to <i>Acta Materialia</i> <span class="pill">Under review</span></p>
                 </div>
               </li>
             </ol>
@@ -245,6 +267,11 @@
                 <p class="pub__title">Toward digital twins of metal forming: efficient polycrystalline multiscale simulation with deep material networks</p>
                 <p class="pub__authors">G.-C. Li, <b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
                 <p class="pub__venue"><i>Digital Twins in Engineering (DTE 2027)</i> · Yokohama, Japan · Mar 2027 <span class="pill">Upcoming</span></p>
+              </div></li>
+              <li class="pub"><div>
+                <p class="pub__title">Finite Element Cup Drawing Simulation Using Orientation-Aware Deep Material Networks (FE-ODMN)</p>
+                <p class="pub__authors"><b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
+                <p class="pub__venue"><i>ACMT 2026 &amp; BEM17</i> · MS02 Applications of AI/ML in Computational Mechanics and Engineering · Oct 2026 · Conference abstract</p>
               </div></li>
               <li class="pub"><div>
                 <p class="pub__title">A two-scale finite element framework with orientation-aware deep material networks (poster, in Chinese)</p>
@@ -268,8 +295,9 @@
           <div>
             <h3 class="cv__h">Experience</h3>
             <ol class="timeline">
-              <li><span class="timeline__when">Summer 2026</span><p class="timeline__what">CAE summer intern</p><p class="timeline__where">Prof. Chuin-Shan Chen's group · National Taiwan University</p><p class="timeline__desc">FE-ODMN cup-drawing simulation: finite element model, contact, convergence tuning, UMAT interface and post-processing.</p></li>
-              <li><span class="timeline__when">2026 – present</span><p class="timeline__what">Undergraduate research</p><p class="timeline__where">Prof. Chuin-Shan Chen's group · National Taiwan University</p><p class="timeline__desc">Texture reconstruction, and ODMN for dual-phase steel and phase-transforming steels.</p></li>
+              <li><span class="timeline__when">Jul – Aug 2026</span><p class="timeline__what">CAE summer intern: Multiscale Metal Stamping Simulation</p><p class="timeline__where">Computer-Aided Engineering Division, Department of Civil Engineering · National Taiwan University</p><p class="timeline__desc">FE-ODMN cup-drawing simulation: finite element model, contact, convergence tuning, UMAT interface and post-processing.</p></li>
+              <li><span class="timeline__when">Jun 2025 – present</span><p class="timeline__what">Undergraduate research assistant</p><p class="timeline__where">CMMAi Lab (Prof. Chuin-Shan Chen's group) · National Taiwan University</p><p class="timeline__desc">Texture reconstruction and ODMN for dual-phase and phase-transforming steels; Python finite element code for viscoelasticity; 3D IC thermal-expansion simulation.</p></li>
+              <li><span class="timeline__when">Jun – Aug 2025</span><p class="timeline__what">CAE summer intern: Deep Material Networks</p><p class="timeline__where">Computer-Aided Engineering Division, Department of Civil Engineering · National Taiwan University</p><p class="timeline__desc">Internship topic: deep material networks (DMN).</p></li>
             </ol>
           </div>
           <div>
@@ -278,13 +306,18 @@
               <li><span class="timeline__when">From September 2027</span><p class="timeline__what">Master's program</p></li>
               <li><span class="timeline__when">2023 – 2027 (expected)</span><p class="timeline__what">B.S., Civil Engineering</p><p class="timeline__where">National Taiwan University · Taipei</p></li>
             </ol>
+            <h3 class="cv__h cv__h--next">Activities and talks</h3>
+            <ol class="timeline">
+              <li><span class="timeline__when">2026</span><p class="timeline__what">TSA 2026 international exchange</p><p class="timeline__desc">Took part in an international exchange among students of National Taiwan University, the University of Tokyo and Seoul National University.</p></li>
+              <li><span class="timeline__when">2025</span><p class="timeline__what">ACMT 2025 conference talk</p><p class="timeline__desc">Summarized the methods and results of my DMN/ODMN research, prepared the abstract and slides, and presented them at the conference.</p></li>
+            </ol>
           </div>
           <div class="toolbox">
             <h3 class="cv__h">Skills</h3>
             <dl>
               <div><dt>Mechanics</dt><dd>Finite element method · crystal plasticity · computational homogenization · sheet metal forming · texture analysis</dd></div>
               <div><dt>Software</dt><dd>Abaqus (UMAT, MPI) · DAMASK · MTEX</dd></div>
-              <div><dt>Programming</dt><dd>Python (NumPy, PyTorch) · Fortran · MATLAB · Git</dd></div>
+              <div><dt>Programming</dt><dd>Python (NumPy, PyTorch, custom FEM) · Fortran · MATLAB · Git</dd></div>
               <div><dt>Optimization</dt><dd>Integer programming · column generation</dd></div>
             </dl>
           </div>

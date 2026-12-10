@@ -471,3 +471,9 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: 0; text-wrap: balance; }
 html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4 { font-weight: 500; }
 html[lang="en"] body { line-height: 1.6; }
 html[lang="en"] .hero__zh { font-weight: 600; }
+
+/* 學歷欄下方接「活動與報告」 */
+.cv__h--next { margin-top: 40px; }
+.project__venue a.badge:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+/* 研討會編號倒數：數字＝研討會筆數＋1（新增一筆就加 1） */
+.pubs--conf { counter-reset: pub 4; }

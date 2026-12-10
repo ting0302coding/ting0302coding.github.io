@@ -88,11 +88,11 @@
         <div class="about">
           <img class="about__photo" src="media/portrait.webp" width="600" height="790" alt="呂奕廷在雪地裡和國王企鵝合照，比著 YA" loading="lazy" decoding="async">
           <div class="prose">
-            <p>我是臺大土木系大四學生，在<strong>陳俊杉教授研究室</strong>做計算力學專題。2026 年暑假參加研究室的 CAE 實習，和魏廷儒博士一起把方位感知深層材料網路（ODMN）寫成 Abaqus UMAT，用來模擬 AA6022-T4 鋁板的杯形引伸。</p>
+            <p>我是臺大土木系大四學生，2025 年 6 月起在<strong>陳俊杉教授研究室</strong>（CMMAi Lab）擔任大學部研究助理，做計算力學研究。2025、2026 兩年暑假都參加了 CAE 暑期實習；2026 年和魏廷儒博士一起把方位感知深層材料網路（ODMN）寫成 Abaqus UMAT，用來模擬 AA6022-T4 鋁板的杯形引伸。</p>
             <p>這類問題的難處在於：板材軋延後，各方向的強度不一樣，傳統的 Mises 模型假設各方向相同，算不出這種差異；直接做晶體塑性全場模擬雖然準，但成形分析每個積分點都要算，計算量太大。ODMN 是兩者之間的折衷：用一個小型網路代表整個晶粒集合，保留方位資訊，速度卻快很多。</p>
-            <p>我主要負責有限元素模型、接觸設定、收斂調校、UMAT 銜接和後處理。目前也在把同一套方法延伸到雙相鋼和 TWIP/TRIP 相變材料。</p>
+            <p>我主要負責有限元素模型、接觸設定、收斂調校、UMAT 銜接和後處理。目前也在把同一套方法延伸到雙相鋼和 TWIP/TRIP 相變材料。我也自己寫過黏彈性材料的 Python 有限元素程式，做過 3D IC 封裝的熱膨脹模擬。</p>
             <ul class="tags" aria-label="研究興趣">
-              <li>晶體塑性</li><li>深層材料網路（ODMN）</li><li>板金成形</li><li>杯形引伸與制耳</li><li>織構與 RVE 重建</li><li>Abaqus UMAT</li><li>DAMASK</li>
+              <li>晶體塑性</li><li>深層材料網路（ODMN）</li><li>板金成形</li><li>杯形引伸與制耳</li><li>織構與 RVE 重建</li><li>Abaqus UMAT</li><li>DAMASK</li><li>Python FEM</li>
             </ul>
           </div>
         </div>
@@ -105,13 +105,13 @@
         <header class="section__head section__head--wide">
           <p class="section__num">02</p>
           <h2 id="research-h">研究</h2>
-          <p class="section__lede">從實驗的織構資料出發，建立代表性體積元素（RVE），訓練 ODMN，再把它放進有限元素成形分析。下面依這條流程排列。</p>
+          <p class="section__lede">從實驗的織構資料出發，建立代表性體積元素（RVE），訓練 ODMN，再把它放進有限元素成形分析。前四個專案依這條流程排列，最後一個是 3D IC 封裝的熱膨脹模擬。</p>
         </header>
 
         <!-- Project 1: FE-ODMN cup drawing -->
         <article class="project project--wide" id="r-feodmn">
           <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 CAE 暑期實習</span> <span class="badge badge--soft">Acta Materialia 審查中</span></p>
+            <p class="project__venue"><span class="badge">2026 CAE 暑期實習</span> <span class="badge badge--soft">Acta Materialia 審查中</span> <a class="badge badge--soft" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv 預印本</a></p>
             <h3>FE-ODMN：AA6022-T4 鋁板杯形引伸的兩尺度模擬</h3>
             <p>以 Barrett &amp; Knezevic（2019）的 AA6022-T4 拉杯實驗為對照，把 ODMN 當作晶體塑性的代理模型，用 Fortran UMAT 嵌入 Abaqus/Standard，完整模擬引伸、卸模、回彈三個分析步。r 值沒有拿來擬合，是直接從織構預測出來的。</p>
             <ul class="metrics">
@@ -189,8 +189,30 @@
           </div>
         </article>
 
+        <!-- Project 5: 3D IC thermal expansion -->
+        <article class="project project--wide" id="r-3dic">
+          <div class="project__body">
+            <p class="project__venue"><span class="badge">2026 · 論文重現</span></p>
+            <h3>3D IC 封裝的熱膨脹模擬</h3>
+            <p>參考 Cheng 等人（2020，IEEE Access）的等效建模與子模型方法，在 Abaqus 重建堆疊式 3D IC 組件，包含堆疊晶片、矽穿孔（TSV）、底部填充膠（underfill）、微凸塊和中介層。我建立巨觀組件模型與網格，跑熱膨脹模擬，從組件和剖面兩個角度檢查應變分布，也完成了微觀材料模型的訓練。</p>
+          </div>
+          <div class="project__media project__media--below">
+            <figure>
+              <img src="media/3dic-strain.webp" width="1600" height="503" alt="Abaqus 3D IC 熱膨脹模擬結果：左邊是堆疊組件的立體圖，右邊是剖面圖，顏色表示最大主應變" loading="lazy" decoding="async">
+              <figcaption><span class="figno">Fig. 5</span> 我的 Abaqus 結果。左：整個組件；右：剖面。顏色是最大主應變（E, Max. Principal，無因次），本例最大約 1.75×10⁻³。</figcaption>
+            </figure>
+          </div>
+        </article>
+
         <h3 class="subhead">其他專案</h3>
         <div class="cards">
+          <article class="card">
+            <div class="card__body">
+              <p class="card__meta">研究 · CMMAi Lab</p>
+              <h4>黏彈性材料的 Python 有限元素程式</h4>
+              <p>自己寫 Python 有限元素程式，用 Prony 級數描述黏彈性材料；再建 Abaqus 參考模型，比對先施加負載再保持（ramp-and-hold）時的應力鬆弛反應。</p>
+            </div>
+          </article>
           <article class="card">
             <div class="card__body">
               <p class="card__meta">作業研究期末專案 · CIE 5015</p>
@@ -226,16 +248,16 @@
         <div>
           <div class="tabs" role="tablist" aria-label="發表類型">
             <button role="tab" aria-selected="true" aria-controls="pub-journal" id="tab-journal">期刊論文 <span>1</span></button>
-            <button role="tab" aria-selected="false" aria-controls="pub-conf" id="tab-conf" tabindex="-1">研討會與海報 <span>2</span></button>
+            <button role="tab" aria-selected="false" aria-controls="pub-conf" id="tab-conf" tabindex="-1">研討會與海報 <span>3</span></button>
           </div>
           <div role="tabpanel" id="pub-journal" aria-labelledby="tab-journal" tabindex="0">
             <ol class="pubs" reversed>
               <li class="pub">
                 <button class="pub__fig" type="button" data-full="media/fe-odmn-result.webp" aria-label="放大：FE-ODMN 杯形引伸結果"><img class="pub__thumb" width="560" height="350" src="media/fe-odmn-result.webp" alt="" loading="lazy" decoding="async"></button>
                 <div>
-                  <p class="pub__title">FE&ndash;ODMN: a two-scale crystal-plasticity framework for digital twins of AA6022-T4 aluminium sheet deep drawing</p>
+                  <p class="pub__title">FE-ODMN: A two-scale crystal-plasticity framework for AA6022-T4 aluminum sheet deep drawing</p>
                   <p class="pub__authors">T.-J. Wei, G.-C. Li, <b>Y.-T. Lu</b>, C.-S. Chen</p>
-                  <p class="pub__venue"><i>Acta Materialia</i> · 2026 <span class="pill">Under review</span></p>
+                  <p class="pub__venue"><a href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv:2611.38842</a> · 2026 · 投稿 <i>Acta Materialia</i> <span class="pill">Under review</span></p>
                 </div>
               </li>
             </ol>
@@ -246,6 +268,11 @@
                 <p class="pub__title">Toward digital twins of metal forming: efficient polycrystalline multiscale simulation with deep material networks</p>
                 <p class="pub__authors">G.-C. Li, <b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
                 <p class="pub__venue"><i>Digital Twins in Engineering (DTE 2027)</i> · Yokohama, Japan · Mar 2027 <span class="pill">Upcoming</span></p>
+              </div></li>
+              <li class="pub"><div>
+                <p class="pub__title">Finite Element Cup Drawing Simulation Using Orientation-Aware Deep Material Networks (FE-ODMN)</p>
+                <p class="pub__authors"><b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
+                <p class="pub__venue"><i>ACMT 2026 &amp; BEM17</i> · MS02 計算力學中的 AI/ML 應用 · 2026 年 10 月 · 研討會摘要</p>
               </div></li>
               <li class="pub"><div>
                 <p class="pub__title">方位感知深層材料網路之兩尺度有限元框架（海報）</p>
@@ -269,8 +296,9 @@
           <div>
             <h3 class="cv__h">經歷</h3>
             <ol class="timeline">
-              <li><span class="timeline__when">2026 夏</span><p class="timeline__what">CAE 暑期實習生</p><p class="timeline__where">陳俊杉教授研究室 · 國立臺灣大學</p><p class="timeline__desc">FE-ODMN 杯形引伸模擬：有限元素模型、接觸、收斂調校、UMAT 銜接與後處理。</p></li>
-              <li><span class="timeline__when">2026 – 現在</span><p class="timeline__what">大學部專題研究</p><p class="timeline__where">陳俊杉教授研究室 · 國立臺灣大學</p><p class="timeline__desc">織構重建、雙相鋼與相變材料的 ODMN。</p></li>
+              <li><span class="timeline__when">2026 年 7–8 月</span><p class="timeline__what">CAE 暑期實習生：多尺度金屬沖壓模擬</p><p class="timeline__where">土木工程學系電腦輔助工程組 · 國立臺灣大學</p><p class="timeline__desc">FE-ODMN 杯形引伸模擬：有限元素模型、接觸、收斂調校、UMAT 銜接與後處理。</p></li>
+              <li><span class="timeline__when">2025 年 6 月 – 現在</span><p class="timeline__what">大學部研究助理</p><p class="timeline__where">CMMAi Lab（陳俊杉教授研究室）· 國立臺灣大學</p><p class="timeline__desc">織構重建、雙相鋼與相變材料的 ODMN；黏彈性 Python 有限元素程式；3D IC 熱膨脹模擬。</p></li>
+              <li><span class="timeline__when">2025 年 6–8 月</span><p class="timeline__what">CAE 暑期實習生：深層材料網路</p><p class="timeline__where">土木工程學系電腦輔助工程組 · 國立臺灣大學</p><p class="timeline__desc">實習主題為深層材料網路（DMN）。</p></li>
             </ol>
           </div>
           <div>
@@ -279,13 +307,18 @@
               <li><span class="timeline__when">2027 年 9 月起</span><p class="timeline__what">碩士班</p></li>
               <li><span class="timeline__when">2023 – 2027（預計）</span><p class="timeline__what">學士，土木工程</p><p class="timeline__where">國立臺灣大學 · 臺北</p></li>
             </ol>
+            <h3 class="cv__h cv__h--next">活動與報告</h3>
+            <ol class="timeline">
+              <li><span class="timeline__when">2026</span><p class="timeline__what">TSA 2026 國際交流</p><p class="timeline__desc">參與臺大、東京大學、首爾大學三校學生的國際交流活動。</p></li>
+              <li><span class="timeline__when">2025</span><p class="timeline__what">ACMT 2025 研討會報告</p><p class="timeline__desc">整理 DMN／ODMN 研究的方法與結果，製作摘要和簡報，並在研討會現場報告。</p></li>
+            </ol>
           </div>
           <div class="toolbox">
             <h3 class="cv__h">技能</h3>
             <dl>
               <div><dt>力學</dt><dd>有限元素法 · 晶體塑性 · 計算均質化 · 板金成形 · 織構分析</dd></div>
               <div><dt>軟體</dt><dd>Abaqus（UMAT、MPI）· DAMASK · MTEX</dd></div>
-              <div><dt>程式</dt><dd>Python（NumPy、PyTorch）· Fortran · MATLAB · Git</dd></div>
+              <div><dt>程式</dt><dd>Python（NumPy、PyTorch、自寫 FEM）· Fortran · MATLAB · Git</dd></div>
               <div><dt>最佳化</dt><dd>整數規劃 · Column generation</dd></div>
             </dl>
           </div>
