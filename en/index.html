@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yi-Ting Lu — Computational Mechanics · Sheet Metal Forming Simulation</title>
-  <meta name="description" content="Yi-Ting Lu, Department of Civil Engineering, National Taiwan University. Bringing grain-level crystal plasticity into sheet metal forming simulation with finite elements and orientation-aware deep material networks (ODMN).">
+  <title>Yi-Ting Lu — Neural networks for faster multiscale materials simulation</title>
+  <meta name="description" content="Yi-Ting Lu, Department of Civil Engineering, National Taiwan University. Using machine learning and neural networks to learn the physics of materials and solid mechanics, and deep material networks (DMN) to speed up multiscale materials simulation.">
   <meta name="author" content="Yi-Ting Lu">
-  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0D14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1014" media="(prefers-color-scheme: dark)">
   <link rel="alternate" hreflang="zh-Hant" href="https://ting0302coding.github.io/">
   <link rel="alternate" hreflang="en" href="https://ting0302coding.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ting0302coding.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&text=%E5%91%82%E5%A5%95%E5%BB%B7&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500&text=%E5%91%82%E5%A5%95%E5%BB%B7%E4%B8%AD%E6%96%87%E7%89%88&display=swap" rel="stylesheet">
   <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
   <script>
@@ -26,25 +26,23 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="topbar" id="top">
-    <div class="wrap topbar__inner">
-      <a class="brand" href="#top">
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Yi-Ting Lu, back to top">
         <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 C4.5 5.4 7.5 5.4 8.6 7.6 C9.9 9.8 14.1 9.8 15.4 7.6 C16.5 5.4 19.5 5.4 20.5 8 L19 19 C18.8 20.3 18 21 16.8 21 L7.2 21 C6 21 5.2 20.3 5 19 Z"/></svg>
-        <span class="brand__name">Yi-Ting Lu</span>
+        Yi-Ting Lu
       </a>
-      <nav class="nav" aria-label="Primary">
-        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-list"><span class="sr">Menu</span><span aria-hidden="true"></span></button>
-        <ul id="nav-list">
-          <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#cv">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <a class="lang" href="../" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換成中文版">中文</a>
-      <button class="theme" type="button" aria-label="Toggle dark mode">
-        <svg class="theme__sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
-        <svg class="theme__moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+      <ul class="nav__links" aria-label="Primary">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#cv">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="iconbtn lang" href="../" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換成中文版">中文</a>
+      <button class="iconbtn theme" type="button" aria-label="Toggle dark mode">
+        <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+        <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
       </button>
     </div>
   </header>
@@ -52,46 +50,62 @@
   <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <p class="eyebrow">Computational mechanics · Crystal plasticity · Sheet metal forming</p>
-          <h1 class="hero__name">Yi-Ting Lu <span class="hero__zh" lang="zh-Hant">呂奕廷</span></h1>
-          <p class="hero__role">Senior, Department of Civil Engineering, National Taiwan University · <span class="nowrap">Prof. Chuin-Shan Chen's group</span><br>
-            Starting a master's program in September 2027</p>
-          <p class="hero__lede">I combine <strong>finite element analysis with deep material networks</strong> to bring grain-level plasticity into sheet metal forming simulations, so the model can predict the directional behavior of rolled sheet, such as the uneven rim of a deep-drawn cup (earing).</p>
-          <div class="hero__actions">
-            <a class="btn btn--solid" href="mailto:ethanlu0302@gmail.com">Email</a>
-            <a class="btn" href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a>
-            <!-- When a CV is ready: put it at docs/CV.pdf and uncomment the next line -->
-            <!-- <a class="btn" href="../docs/CV.pdf" target="_blank" rel="noopener">CV</a> -->
-          </div>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="hero__who"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 C4.5 5.4 7.5 5.4 8.6 7.6 C9.9 9.8 14.1 9.8 15.4 7.6 C16.5 5.4 19.5 5.4 20.5 8 L19 19 C18.8 20.3 18 21 16.8 21 L7.2 21 C6 21 5.2 20.3 5 19 Z"/></svg>Yi-Ting Lu · <span lang="zh-Hant">呂奕廷</span></p>
+        <h1 class="hero__title">Neural networks for faster multiscale materials simulation.</h1>
+        <div class="hero__body">
+          <p class="hero__lede">I use <strong>machine learning and neural networks</strong> to learn the physics of materials and solid mechanics. With <strong>deep material networks (DMN)</strong>, grain-level material behavior can run directly inside large finite element analyses, so multiscale materials simulation becomes much faster.</p>
+          <ul class="hero__facts">
+            <li><span class="label">Now</span><span>Senior, Civil Engineering, National Taiwan University; research assistant in <span class="nowrap">Prof. Chuin-Shan Chen's group (CMMAi Lab)</span></span></li>
+            <li><span class="label">2027.09–</span><span>Master's, Computer-Aided Engineering Division, NTU Civil Engineering</span></li>
+            <li><span class="label">Paper</span><span>FE-ODMN, under review at <i>Acta Materialia</i></span></li>
+          </ul>
+        </div>
+        <div class="hero__actions">
+          <a class="btn" href="mailto:ethanlu0302@gmail.com">Email me</a>
+          <a class="more" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">Read the arXiv paper</a>
+          <a class="more" href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a>
         </div>
 
-        <figure class="hero__media">
-          <video class="autoplay" muted loop playsinline preload="none" poster="../media/cupdrawing.webp" width="1280" height="720" aria-label="FE-ODMN simulation of AA6022-T4 cup drawing: the cup deforming in the center, with pole figures at eight locations evolving with punch travel">
-            <source src="../media/cupdrawing.mp4" type="video/mp4">
-          </video>
-          <figcaption><span class="figno">Fig. 0</span> FE-ODMN simulation of AA6022-T4 cup drawing. Center: the cup as it forms. Sides: {100}, {011} and {111} pole figures at eight locations on the rim, punch radius and cup bottom, showing the grain orientations rotating as the sheet deforms.</figcaption>
+        <figure class="hero__media reveal">
+          <div class="frame">
+            <video muted loop playsinline preload="metadata" poster="../media/dmn-en.webp?v=3" width="1280" height="720" aria-label="Animation of how a deep material network (DMN) works: a full-field RVE simulation is slow; the DMN splits the RVE into laminates mapped onto a binary tree; each node merges two materials into one effective material; strain flows down the tree and stress averages up">
+              <source src="../media/dmn-en.mp4?v=3" type="video/mp4">
+            </video>
+            <button class="vidctl" type="button" aria-pressed="true" aria-label="Play video"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8L12.4 7z"/></svg></button>
+          </div>
+          <figcaption class="caption"><span class="label">Video</span><span>How a deep material network (DMN) works: a binary tree replaces the expensive full-field RVE simulation; strain flows down and stress averages up. Schematic animation, drawn by me.</span></figcaption>
+        </figure>
+
+        <!-- Signature: earing profile (schematic) -->
+        <figure class="ear reveal" aria-label="Schematic: cup-height profile after cup drawing versus angle, with four ears; solid line FE-ODMN, dashed line experiment">
+          <svg viewBox="0 0 1000 124" preserveAspectRatio="none" aria-hidden="true">
+            <line class="ear__axis" x1="40" y1="102" x2="960" y2="102"/>
+            <g class="ear__axis"><line x1="40" y1="98" x2="40" y2="106"/><line x1="270" y1="98" x2="270" y2="106"/><line x1="500" y1="98" x2="500" y2="106"/><line x1="730" y1="98" x2="730" y2="106"/><line x1="960" y1="98" x2="960" y2="106"/></g>
+            <path class="ear__exp" d="M40 33.2L50 35.0L59 38.5L69 43.4L78 49.4L88 56.2L98 63.2L107 70.1L117 76.4L126 81.7L136 85.6L145 88.0L155 88.8L165 87.8L174 85.2L184 81.3L193 76.4L203 70.7L212 64.8L222 59.0L232 53.8L241 49.6L251 46.6L260 45.1L270 45.2L280 46.9L289 50.1L299 54.5L308 59.8L318 65.7L328 71.7L337 77.4L347 82.4L356 86.3L366 88.7L375 89.6L385 88.8L395 86.2L404 82.1L414 76.7L423 70.4L433 63.4L442 56.3L452 49.5L462 43.4L471 38.5L481 35.0L490 33.2L500 33.2L510 35.0L519 38.5L529 43.4L538 49.4L548 56.2L558 63.2L567 70.1L577 76.4L586 81.7L596 85.6L605 88.0L615 88.8L625 87.8L634 85.2L644 81.3L653 76.4L663 70.7L672 64.8L682 59.0L692 53.8L701 49.6L711 46.6L720 45.1L730 45.2L740 46.9L749 50.1L759 54.5L768 59.8L778 65.7L788 71.7L797 77.4L807 82.4L816 86.3L826 88.7L835 89.6L845 88.8L855 86.2L864 82.1L874 76.7L883 70.4L893 63.4L902 56.3L912 49.5L922 43.4L931 38.5L941 35.0L950 33.2L960 33.2"/>
+            <path class="ear__sim" d="M40 36.0L50 36.8L59 39.1L69 42.7L78 47.5L88 53.1L98 59.2L107 65.3L117 71.0L126 76.0L136 80.0L145 82.7L155 84.0L165 83.8L174 82.1L184 79.1L193 75.0L203 70.1L212 64.8L222 59.5L232 54.5L241 50.1L251 46.8L260 44.7L270 44.0L280 44.7L289 46.8L299 50.1L308 54.5L318 59.5L328 64.8L337 70.1L347 75.0L356 79.1L366 82.1L375 83.8L385 84.0L395 82.7L404 80.0L414 76.0L423 71.0L433 65.3L442 59.2L452 53.1L462 47.5L471 42.7L481 39.1L490 36.8L500 36.0L510 36.8L519 39.1L529 42.7L538 47.5L548 53.1L558 59.2L567 65.3L577 71.0L586 76.0L596 80.0L605 82.7L615 84.0L625 83.8L634 82.1L644 79.1L653 75.0L663 70.1L672 64.8L682 59.5L692 54.5L701 50.1L711 46.8L720 44.7L730 44.0L740 44.7L749 46.8L759 50.1L768 54.5L778 59.5L788 64.8L797 70.1L807 75.0L816 79.1L826 82.1L835 83.8L845 84.0L855 82.7L864 80.0L874 76.0L883 71.0L893 65.3L902 59.2L912 53.1L922 47.5L931 42.7L941 39.1L950 36.8L960 36.0"/>
+          </svg>
+          <div class="ear__ticks label" aria-hidden="true"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+          <figcaption class="label"><span>Cup height vs. angle from rolling direction (schematic)</span><span class="key">FE-ODMN</span><span class="key key--exp">Experiment</span></figcaption>
         </figure>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" aria-labelledby="about-h">
-      <div class="wrap grid-side">
-        <header class="section__head">
-          <p class="section__num">01</p>
-          <h2 id="about-h">About</h2>
+    <section class="section section--alu" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <h2 class="section__title" id="about-h">About me</h2>
         </header>
-        <div class="about">
+        <div class="about reveal">
           <img class="about__photo" src="../media/portrait.webp" width="600" height="790" alt="Yi-Ting Lu in the snow with king penguins, making a peace sign" loading="lazy" decoding="async">
           <div class="prose">
             <p>I am a senior in Civil Engineering at National Taiwan University. Since June 2025 I have been an undergraduate research assistant in computational mechanics in <strong>Prof. Chuin-Shan Chen's group</strong> (CMMAi Lab), and I joined the CAE summer internship in both 2025 and 2026. In the 2026 internship I worked with Dr. Ting-Ju Wei to implement the orientation-aware deep material network (ODMN) as an Abaqus UMAT and used it to simulate cup drawing of AA6022-T4 aluminum sheet.</p>
             <p>The difficulty is that rolled sheet is not equally strong in every direction. The classical von Mises model assumes it is, so it cannot capture this difference. Full-field crystal plasticity is accurate, but a forming analysis would have to run it at every integration point, which is far too expensive. ODMN sits between the two: a small network represents the whole grain aggregate and keeps the orientation information, while running much faster.</p>
             <p>My part covers the finite element model, contact setup, convergence tuning, the UMAT interface and post-processing. I am now extending the same approach to dual-phase steel and to steels with TWIP/TRIP phase transformation. I have also written my own Python finite element code for viscoelastic materials and run thermal-expansion simulations of a 3D IC package.</p>
             <ul class="tags" aria-label="Research interests">
-              <li>Crystal plasticity</li><li>Deep material networks (ODMN)</li><li>Sheet metal forming</li><li>Cup drawing and earing</li><li>Texture and RVE reconstruction</li><li>Abaqus UMAT</li><li>DAMASK</li><li>Python FEM</li>
+              <li>Crystal plasticity</li><li>Deep material networks (DMN/ODMN)</li><li>Sheet metal forming</li><li>Cup drawing and earing</li><li>Texture and RVE reconstruction</li><li>Abaqus UMAT</li><li>DAMASK</li><li>Python FEM</li>
             </ul>
           </div>
         </div>
@@ -99,226 +113,243 @@
     </section>
 
     <!-- ============ RESEARCH ============ -->
-    <section class="section section--alt" id="research" aria-labelledby="research-h">
+    <section class="section" id="research" aria-labelledby="research-h">
       <div class="wrap">
-        <header class="section__head section__head--wide">
-          <p class="section__num">02</p>
-          <h2 id="research-h">Research</h2>
-          <p class="section__lede">Starting from measured texture data, I build representative volume elements (RVEs), train ODMNs, and embed them in finite element forming analyses. The first four projects follow that pipeline; the last one is a thermal-expansion simulation of a 3D IC package.</p>
+        <header class="section__head reveal">
+          <p class="label label--accent">Research</p>
+          <h2 class="section__title" id="research-h">Bringing grain-scale physics into sheet forming simulation.</h2>
+          <p class="section__lede">Starting from measured texture data, I build representative volume elements (RVEs), train ODMNs, and embed them in finite element forming analyses. Each project below is tagged with its place in that pipeline; the last one, a thermal-expansion simulation of a 3D IC package, is a separate line of work.</p>
         </header>
 
-        <!-- Project 1: FE-ODMN cup drawing -->
-        <article class="project project--wide" id="r-feodmn">
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 CAE summer internship</span> <span class="badge badge--soft">Under review, Acta Materialia</span> <a class="badge badge--soft" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv preprint</a></p>
-            <h3>FE-ODMN: two-scale simulation of AA6022-T4 cup drawing</h3>
-            <p>Benchmarked against the AA6022-T4 cup-drawing experiments of Barrett &amp; Knezevic (2019), the ODMN serves as a crystal-plasticity surrogate embedded in Abaqus/Standard through a Fortran UMAT, covering all three steps: drawing, tool removal and springback. The r-values were not fitted. They are predicted directly from the texture.</p>
-            <ul class="metrics">
-              <li><b>3.5%</b><span>Mean r-value error over seven directions</span></li>
-              <li><b>112.1 kN</b><span>Peak punch force (experiment 105.5 kN)</span></li>
-              <li><b>12× / 100×</b><span>Faster than FE-EPSC in the literature (wall-clock / core-hours)</span></li>
-            </ul>
-            <p class="project__next">Still open: the simulated mean cup height is 50.5 mm, about 8% below the experimental 55.1 mm, and the order of the ear heights does not yet fully match the experiment.</p>
-          </div>
-          <div class="project__media project__media--below">
-            <figure>
-              <img src="../media/fe-odmn-result.webp" width="2000" height="922" alt="FE-ODMN results: pole figures at eight locations on the cup, the strain contour in the center, and three plots comparing experimental and simulated punch force, cup-height profile and wall thickness" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 1</span> Left and center: pole figures at eight locations (a–h) on the rim, punch radius and cup bottom, with the maximum principal strain contour. Right: punch force, cup-height profile and wall thickness; dashed lines are experiment, solid lines FE-ODMN. Experimental data from Barrett &amp; Knezevic (2019). Quarter model; the blank has 27,676 C3D8R elements.</figcaption>
-            </figure>
-          </div>
-        </article>
+        <ol class="pipeline reveal" aria-label="Research pipeline">
+          <li>Texture data<small>Pole figures → orientation distribution</small></li>
+          <li>RVE and full-field simulation<small>Voronoi RVE, DAMASK</small></li>
+          <li>ODMN training<small>A surrogate for the full-field model</small></li>
+          <li>Forming analysis<small>Abaqus UMAT</small></li>
+        </ol>
 
-        <!-- Project 2: texture to RVE -->
-        <article class="project" id="r-rve">
-          <div class="project__media">
-            <figure>
-              <img src="../media/rve-2000.webp" width="900" height="900" alt="Periodic Voronoi RVE of 64×64×64 voxels; each color is one grain" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 2</span> RVE reconstructed by pole-figure inversion: 64³ voxels and 2,000 weighted orientations. Each color is one grain.</figcaption>
+        <div class="projects">
+          <!-- FE-ODMN -->
+          <article class="proj reveal" id="r-feodmn">
+            <figure class="proj__media">
+              <div class="frame">
+                <video muted loop playsinline preload="none" poster="../media/cupdrawing.webp" width="1280" height="720" aria-label="FE-ODMN simulation of AA6022-T4 cup drawing: the cup deforming in the center, with pole figures at eight locations evolving with punch travel">
+                  <source src="../media/cupdrawing.mp4" type="video/mp4">
+                </video>
+                <button class="vidctl" type="button" aria-pressed="true" aria-label="Play video"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8L12.4 7z"/></svg></button>
+              </div>
+              <figcaption><span class="figno">Fig. 0</span>The cup as it forms. Sides: {100}, {011} and {111} pole figures at eight locations on the rim, punch radius and cup bottom, showing the grain orientations rotating as the sheet deforms.</figcaption>
             </figure>
-          </div>
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026</span></p>
-            <h3>Reconstructing texture and RVEs from published pole figures</h3>
-            <p>Without the original EBSD data, I digitized the pole figures in the paper, recovered the orientation distribution function (ODF) by Richardson–Lucy inversion, sampled it into weighted orientations and built a periodic Voronoi RVE. I then compared it with the paper's four experiments using DAMASK's full-field spectral solver. Grain counts from 400 to 6,000 were tested for convergence.</p>
-            <ul class="metrics">
-              <li><b>2,000</b><span>Weighted orientations, chosen after a convergence study</span></li>
-              <li><b>64³</b><span>Voxel RVE</span></li>
-              <li><b>+0.305</b><span>Planar anisotropy Δr (experiment +0.284)</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Project 3: dual-phase steel -->
-        <article class="project project--flip" id="r-dp">
-          <div class="project__media">
-            <figure>
-              <img src="../media/dp-odmn-dns.webp" width="1600" height="677" alt="Tensile stress–strain curves of dual-phase steel: (a) overall, with DNS circles on the ODMN curves; (b) ferrite and bainite phases" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 3</span> Uniaxial tension of dual-phase steel. (a) Overall stress–strain; circles are DNS, curves are ODMNs from five training seeds. (b) Stress in the ferrite and bainite phases.</figcaption>
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">Step 4 · Forming analysis</span><span class="chip">2026 CAE summer internship</span><span class="chip chip--plain">Under review, Acta Materialia</span><a class="chip" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv preprint ›</a></p>
+                <h3>FE-ODMN: two-scale simulation of AA6022-T4 cup drawing</h3>
+                <p class="proj__body">Benchmarked against the AA6022-T4 cup-drawing experiments of Barrett &amp; Knezevic (2019), the ODMN serves as a crystal-plasticity surrogate embedded in Abaqus/Standard through a Fortran UMAT, covering all three steps: drawing, tool removal and springback. The r-values were not fitted. They are predicted directly from the texture.</p>
+                <p class="proj__note"><b>Still open:</b> the simulated mean cup height is 50.5 mm, about 8% below the experimental 55.1 mm, and the order of the ear heights does not yet fully match the experiment.</p>
+              </div>
+              <dl class="readout">
+                <div><dt>3.5%</dt><dd>Mean r-value error over seven directions</dd></div>
+                <div><dt>112.1 kN</dt><dd>Peak punch force (experiment 105.5 kN)</dd></div>
+                <div><dt>12× / 100×</dt><dd>Faster than FE-EPSC in the literature (wall-clock / core-hours)</dd></div>
+              </dl>
+            </div>
+            <figure class="proj__fig">
+              <button class="zoom" type="button" aria-label="Enlarge Fig. 1"><img src="../media/fe-odmn-result.webp" width="2000" height="922" alt="FE-ODMN results: pole figures at eight locations on the cup, the strain contour in the center, and three plots comparing experimental and simulated punch force, cup-height profile and wall thickness" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 1</span>Left and center: pole figures at eight locations (a–h) on the rim, punch radius and cup bottom, with the maximum principal strain contour. Right: punch force, cup-height profile and wall thickness; dashed lines are experiment, solid lines FE-ODMN. Experimental data from Barrett &amp; Knezevic (2019). Quarter model; the blank has 27,676 C3D8R elements. Click to enlarge.</figcaption>
             </figure>
-          </div>
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 · Ongoing</span></p>
-            <h3>Dual-phase steel ODMN: a surrogate for two-phase materials</h3>
-            <p>A reproduction of the ferrite/bainite dual-phase steel simulations of Gallardo-Basile et al. (2023). I first built my own RVE and ran DAMASK full-field simulations (DNS) to confirm agreement with the paper, then trained ODMNs to match the DNS. Tension validation is done; the next step is forming analysis.</p>
-            <ul class="metrics">
-              <li><b>437 / 434</b><span>Yield strength in MPa (this work's DNS / paper)</span></li>
-              <li><b>−6.7 MPa</b><span>Mean deviation of ODMN from DNS (about 1.2%)</span></li>
-              <li><b>160 grains</b><span>64³ RVE, phase ratio 25/75</span></li>
-            </ul>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 4: TWIP/TRIP -->
-        <article class="project project--wide" id="r-twip">
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 · Ongoing</span></p>
-            <h3>Coupling ODMN with TWIP/TRIP transformation</h3>
-            <p>High-manganese steels form twins and martensite as they deform, and their strength depends strongly on temperature. Following Wong et al. (2016) on Fe-22Mn-0.6C, I generate DNS data with DAMASK's dislotwin model and test whether ODMN can track the DNS stress and twin fraction at seven temperatures.</p>
-            <ul class="metrics">
-              <li><b>7</b><span>Temperatures, 123–773 K</span></li>
-              <li><b>3–5%</b><span>ODMN stress below DNS</span></li>
-              <li><b>12×</b><span>Faster than DNS with a 32-node ODMN</span></li>
-            </ul>
-          </div>
-          <div class="project__media project__media--below">
-            <figure>
-              <img src="../media/twip-stress.webp" width="2000" height="261" alt="True stress–true strain curves at seven temperatures comparing DNS, ODMN and the paper" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 4</span> True stress–true strain from 123 K to 773 K. Solid: DNS. Dashed: ODMN mean. Band: ODMN min–max range. Grey lines and ×: simulation and experiment of Wong (2016). Plot labels are in Chinese.</figcaption>
+          <!-- Texture to RVE -->
+          <article class="proj reveal" id="r-rve">
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">Steps 1–2 · Texture and RVE</span><span class="chip">2026</span></p>
+                <h3>Reconstructing texture and RVEs from published pole figures</h3>
+                <p class="proj__body">Without the original EBSD data, I digitized the pole figures in the paper, recovered the orientation distribution function (ODF) by Richardson–Lucy inversion, sampled it into weighted orientations and built a periodic Voronoi RVE. I then compared it with the paper's four experiments using DAMASK's full-field spectral solver. Grain counts from 400 to 6,000 were tested for convergence.</p>
+                <dl class="readout readout--inline">
+                  <div><dt>2,000</dt><dd>Weighted orientations, chosen after a convergence study</dd></div>
+                  <div><dt>64³</dt><dd>Voxel RVE</dd></div>
+                  <div><dt>+0.305</dt><dd>Planar anisotropy Δr (experiment +0.284)</dd></div>
+                </dl>
+              </div>
+              <figure class="proj__side">
+                <button class="zoom" type="button" aria-label="Enlarge Fig. 2"><img src="../media/rve-2000.webp" width="900" height="900" alt="Periodic Voronoi RVE of 64×64×64 voxels; each color is one grain" loading="lazy" decoding="async"></button>
+                <figcaption><span class="figno">Fig. 2</span>RVE reconstructed by pole-figure inversion: 64³ voxels and 2,000 weighted orientations. Each color is one grain.</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- Dual-phase steel -->
+          <article class="proj reveal" id="r-dp">
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">Steps 2–3 · RVE and ODMN</span><span class="chip">2026 · Ongoing</span></p>
+                <h3>Dual-phase steel ODMN: a surrogate for two-phase materials</h3>
+                <p class="proj__body">A reproduction of the ferrite/bainite dual-phase steel simulations of Gallardo-Basile et al. (2023). I first built my own RVE and ran DAMASK full-field simulations (DNS) to confirm agreement with the paper, then trained ODMNs to match the DNS. Tension validation is done; the next step is forming analysis.</p>
+              </div>
+              <dl class="readout">
+                <div><dt>437 / 434</dt><dd>Yield strength in MPa (this work's DNS / paper)</dd></div>
+                <div><dt>−6.7 MPa</dt><dd>Mean deviation of ODMN from DNS (about 1.2%)</dd></div>
+                <div><dt>160 grains</dt><dd>64³ RVE, phase ratio 25/75</dd></div>
+              </dl>
+            </div>
+            <figure class="proj__fig proj__fig--narrow">
+              <button class="zoom" type="button" aria-label="Enlarge Fig. 3"><img src="../media/dp-odmn-dns.webp" width="1600" height="677" alt="Tensile stress–strain curves of dual-phase steel: (a) overall, with DNS circles on the ODMN curves; (b) ferrite and bainite phases" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 3</span>Uniaxial tension of dual-phase steel. (a) Overall stress–strain; circles are DNS, curves are ODMNs from five training seeds. (b) Stress in the ferrite and bainite phases.</figcaption>
             </figure>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 5: 3D IC thermal expansion -->
-        <article class="project project--wide" id="r-3dic">
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 · Paper reproduction</span></p>
-            <h3>Thermal-expansion simulation of a 3D IC package</h3>
-            <p>Following the equivalent-modeling and sub-modeling study of Cheng et al. (2020, IEEE Access), I rebuilt a stacked 3D IC assembly in Abaqus: stacked dies, through-silicon vias (TSVs), underfill, microbumps and an interposer. I built the macroscopic assembly model and mesh, ran thermal-expansion simulations and inspected the strain field in assembly and section views. I also completed the microscale material-model training for the project.</p>
-          </div>
-          <div class="project__media project__media--below">
-            <figure>
-              <img src="../media/3dic-strain.webp" width="1600" height="503" alt="Abaqus thermal-expansion results for a 3D IC: the stacked assembly on the left and a section view on the right, colored by maximum principal strain" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 5</span> My Abaqus results. Left: the full assembly. Right: a section view. Color shows maximum principal strain (E, Max. Principal, dimensionless), peaking at about 1.75×10⁻³ in this case.</figcaption>
+          <!-- TWIP/TRIP -->
+          <article class="proj reveal" id="r-twip">
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">Step 3 · ODMN training</span><span class="chip">2026 · Ongoing</span></p>
+                <h3>Coupling ODMN with TWIP/TRIP transformation</h3>
+                <p class="proj__body">High-manganese steels form twins and martensite as they deform, and their strength depends strongly on temperature. Following Wong et al. (2016) on Fe-22Mn-0.6C, I generate DNS data with DAMASK's dislotwin model and test whether ODMN can track the DNS stress and twin fraction at seven temperatures.</p>
+              </div>
+              <dl class="readout">
+                <div><dt>7</dt><dd>Temperatures, 123–773 K</dd></div>
+                <div><dt>3–5%</dt><dd>ODMN stress below DNS</dd></div>
+                <div><dt>12×</dt><dd>Faster than DNS with a 32-node ODMN</dd></div>
+              </dl>
+            </div>
+            <figure class="proj__fig">
+              <button class="zoom" type="button" aria-label="Enlarge Fig. 4"><img src="../media/twip-stress.webp" width="2000" height="261" alt="True stress–true strain curves at seven temperatures comparing DNS, ODMN and the paper" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 4</span>True stress–true strain from 123 K to 773 K. Solid: DNS. Dashed: ODMN mean. Band: ODMN min–max range. Grey lines and ×: simulation and experiment of Wong (2016). Plot labels are in Chinese.</figcaption>
             </figure>
-          </div>
-        </article>
+          </article>
 
-        <h3 class="subhead">Other projects</h3>
+          <!-- 3D IC -->
+          <article class="proj reveal" id="r-3dic">
+            <figure class="proj__media">
+              <button class="zoom" type="button" aria-label="Enlarge Fig. 5"><img src="../media/3dic-strain.webp" width="1600" height="503" alt="Abaqus thermal-expansion results for a 3D IC: the stacked assembly on the left and a section view on the right, colored by maximum principal strain" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 5</span>My Abaqus results. Left: the full assembly. Right: a section view. Color shows maximum principal strain (E, Max. Principal, dimensionless), peaking at about 1.75×10⁻³ in this case.</figcaption>
+            </figure>
+            <div class="proj__grid proj__grid--solo">
+              <div>
+                <p class="proj__stage"><span class="stage">Separate line · Electronic packaging</span><span class="chip">2026 · Paper reproduction</span></p>
+                <h3>Thermal-expansion simulation of a 3D IC package</h3>
+                <p class="proj__body">Following the equivalent-modeling and sub-modeling study of Cheng et al. (2020, IEEE Access), I rebuilt a stacked 3D IC assembly in Abaqus: stacked dies, through-silicon vias (TSVs), underfill, microbumps and an interposer. I built the macroscopic assembly model and mesh, ran thermal-expansion simulations and inspected the strain field in assembly and section views. I also completed the microscale material-model training for the project.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">Other projects</h3>
         <div class="cards">
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">Research · CMMAi Lab</p>
-              <h4>Python finite element code for viscoelastic materials</h4>
-              <p>I wrote a Python finite element code with a Prony-series viscoelastic model, built an Abaqus reference model, and compared the stress-relaxation response under ramp-and-hold loading.</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">Research · CMMAi Lab</p>
+            <h4>Python finite element code for viscoelastic materials</h4>
+            <p>I wrote a Python finite element code with a Prony-series viscoelastic model, built an Abaqus reference model, and compared the stress-relaxation response under ramp-and-hold loading.</p>
           </article>
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">Operations research final project · CIE 5015</p>
-              <h4>Batch scheduling for 3D printing</h4>
-              <p>Grouping print jobs into batches to minimize total printing time, solved with 0–1 integer programming and column generation. All 14 instances reached the area lower bound.</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">Operations research final project · CIE 5015</p>
+            <h4>Batch scheduling for 3D printing</h4>
+            <p>Grouping print jobs into batches to minimize total printing time, solved with 0–1 integer programming and column generation. All 14 instances reached the area lower bound.</p>
           </article>
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">Energy engineering · Course competition</p>
-              <h4>BEAT energy-storage dispatch competition</h4>
-              <p>Designing charge and discharge dispatch strategies for an energy-storage system in the course's public-leaderboard competition.</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">Energy engineering · Course competition</p>
+            <h4>BEAT energy-storage dispatch competition</h4>
+            <p>Designing charge and discharge dispatch strategies for an energy-storage system in the course's public-leaderboard competition.</p>
           </article>
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">Course team project</p>
-              <h4>Smart waterfront, Beitou-Shilin Technology Park</h4>
-              <p>Planning the four main systems of a waterfront district under the theme "a smart-engineering demonstration site for 2040".</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">Course team project</p>
+            <h4>Smart waterfront, Beitou-Shilin Technology Park</h4>
+            <p>Planning the four main systems of a waterfront district under the theme "a smart-engineering demonstration site for 2040".</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ============ PUBLICATIONS ============ -->
-    <section class="section" id="publications" aria-labelledby="pubs-h">
-      <div class="wrap grid-side">
-        <header class="section__head">
-          <p class="section__num">03</p>
-          <h2 id="pubs-h">Publications</h2>
+    <section class="section section--alu" id="publications" aria-labelledby="pubs-h">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="label label--accent">Publications</p>
+          <h2 class="section__title" id="pubs-h">Journal, conferences and posters.</h2>
         </header>
-        <div>
-          <div class="tabs" role="tablist" aria-label="Publication type">
-            <button role="tab" aria-selected="true" aria-controls="pub-journal" id="tab-journal">Journal articles <span>1</span></button>
-            <button role="tab" aria-selected="false" aria-controls="pub-conf" id="tab-conf" tabindex="-1">Conferences and posters <span>3</span></button>
-          </div>
-          <div role="tabpanel" id="pub-journal" aria-labelledby="tab-journal" tabindex="0">
-            <ol class="pubs" reversed>
-              <li class="pub">
-                <button class="pub__fig" type="button" data-full="../media/fe-odmn-result.webp" aria-label="Enlarge: FE-ODMN cup-drawing results"><img class="pub__thumb" width="560" height="350" src="../media/fe-odmn-result.webp" alt="" loading="lazy" decoding="async"></button>
-                <div>
-                  <p class="pub__title">FE-ODMN: A two-scale crystal-plasticity framework for AA6022-T4 aluminum sheet deep drawing</p>
-                  <p class="pub__authors">T.-J. Wei, G.-C. Li, <b>Y.-T. Lu</b>, C.-S. Chen</p>
-                  <p class="pub__venue"><a href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv:2611.38842</a> · 2026 · submitted to <i>Acta Materialia</i> <span class="pill">Under review</span></p>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div role="tabpanel" id="pub-conf" aria-labelledby="tab-conf" tabindex="0" hidden>
-            <ol class="pubs pubs--conf" reversed>
-              <li class="pub"><div>
+        <div class="pubgroup reveal">
+          <h3 class="pubgroup__h label">Journal articles</h3>
+          <ol class="pubs">
+            <li class="pub">
+              <p class="pub__when label">2026</p>
+              <div>
+                <p class="pub__title">FE-ODMN: A two-scale crystal-plasticity framework for AA6022-T4 aluminum sheet deep drawing</p>
+                <p class="pub__authors">T.-J. Wei, G.-C. Li, <b>Y.-T. Lu</b>, C.-S. Chen</p>
+                <p class="pub__venue">arXiv:2611.38842 · submitted to <i>Acta Materialia</i>, under review</p>
+                <p class="pub__links"><a class="chip" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv ›</a></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="pubgroup reveal">
+          <h3 class="pubgroup__h label">Conferences and posters</h3>
+          <ol class="pubs">
+            <li class="pub">
+              <p class="pub__when label">2027.03</p>
+              <div>
                 <p class="pub__title">Toward digital twins of metal forming: efficient polycrystalline multiscale simulation with deep material networks</p>
                 <p class="pub__authors">G.-C. Li, <b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
-                <p class="pub__venue"><i>Digital Twins in Engineering (DTE 2027)</i> · Yokohama, Japan · Mar 2027 <span class="pill">Upcoming</span></p>
-              </div></li>
-              <li class="pub"><div>
+                <p class="pub__venue"><i>Digital Twins in Engineering (DTE 2027)</i> · Yokohama, Japan <span class="chip chip--plain">Upcoming</span></p>
+              </div>
+            </li>
+            <li class="pub">
+              <p class="pub__when label">2026.10</p>
+              <div>
                 <p class="pub__title">Finite Element Cup Drawing Simulation Using Orientation-Aware Deep Material Networks (FE-ODMN)</p>
                 <p class="pub__authors"><b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
-                <p class="pub__venue"><i>ACMT 2026 &amp; BEM17</i> · MS02 Applications of AI/ML in Computational Mechanics and Engineering · Oct 2026 · Conference abstract</p>
-              </div></li>
-              <li class="pub"><div>
+                <p class="pub__venue"><i>ACMT 2026 &amp; BEM17</i> · MS02 Applications of AI/ML in Computational Mechanics and Engineering · Conference abstract</p>
+              </div>
+            </li>
+            <li class="pub">
+              <p class="pub__when label">2026</p>
+              <div>
                 <p class="pub__title">A two-scale finite element framework with orientation-aware deep material networks (poster, in Chinese)</p>
                 <p class="pub__authors"><b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
                 <p class="pub__venue">2026 CAE summer internship final poster</p>
-              </div></li>
-            </ol>
-          </div>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ============ CV ============ -->
-    <section class="section section--alt" id="cv" aria-labelledby="cv-h">
-      <div class="wrap grid-side">
-        <header class="section__head">
-          <p class="section__num">04</p>
-          <h2 id="cv-h">Experience and skills</h2>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="cv" aria-labelledby="cv-h">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="label label--accent">Experience</p>
+          <h2 class="section__title" id="cv-h">Experience, education and skills.</h2>
         </header>
         <div class="cv">
-          <div>
-            <h3 class="cv__h">Experience</h3>
-            <ol class="timeline">
-              <li><span class="timeline__when">Jul – Aug 2026</span><p class="timeline__what">CAE summer intern: Multiscale Metal Stamping Simulation</p><p class="timeline__where">Computer-Aided Engineering Division, Department of Civil Engineering · National Taiwan University</p><p class="timeline__desc">FE-ODMN cup-drawing simulation: finite element model, contact, convergence tuning, UMAT interface and post-processing.</p></li>
-              <li><span class="timeline__when">Jun 2025 – present</span><p class="timeline__what">Undergraduate research assistant</p><p class="timeline__where">CMMAi Lab (Prof. Chuin-Shan Chen's group) · National Taiwan University</p><p class="timeline__desc">Texture reconstruction and ODMN for dual-phase and phase-transforming steels; Python finite element code for viscoelasticity; 3D IC thermal-expansion simulation.</p></li>
-              <li><span class="timeline__when">Jun – Aug 2025</span><p class="timeline__what">CAE summer intern: Deep Material Networks</p><p class="timeline__where">Computer-Aided Engineering Division, Department of Civil Engineering · National Taiwan University</p><p class="timeline__desc">Internship topic: deep material networks (DMN).</p></li>
+          <div class="reveal">
+            <h3 class="cv__h label">Experience</h3>
+            <ol class="rows">
+              <li class="row"><p class="label">2026.07–08</p><p class="row__what">CAE summer intern: Multiscale Metal Stamping Simulation</p><p class="row__where">Computer-Aided Engineering Division, Department of Civil Engineering, National Taiwan University</p><p class="row__desc">FE-ODMN cup-drawing simulation: finite element model, contact, convergence tuning, UMAT interface and post-processing.</p></li>
+              <li class="row"><p class="label">2025.06–present</p><p class="row__what">Undergraduate research assistant</p><p class="row__where">CMMAi Lab (Prof. Chuin-Shan Chen's group) · National Taiwan University</p><p class="row__desc">Texture reconstruction and ODMN for dual-phase and phase-transforming steels; Python finite element code for viscoelasticity; 3D IC thermal-expansion simulation.</p></li>
+              <li class="row"><p class="label">2025.06–08</p><p class="row__what">CAE summer intern: Deep Material Networks</p><p class="row__where">Computer-Aided Engineering Division, Department of Civil Engineering, National Taiwan University</p><p class="row__desc">Internship topic: deep material networks (DMN).</p></li>
             </ol>
           </div>
-          <div>
-            <h3 class="cv__h">Education</h3>
-            <ol class="timeline">
-              <li><span class="timeline__when">From September 2027</span><p class="timeline__what">Master's program</p></li>
-              <li><span class="timeline__when">2023 – 2027 (expected)</span><p class="timeline__what">B.S., Civil Engineering</p><p class="timeline__where">National Taiwan University · Taipei</p></li>
+          <div class="reveal">
+            <h3 class="cv__h label">Education</h3>
+            <ol class="rows">
+              <li class="row"><p class="label">2027.09–</p><p class="row__what">Master's program, Computer-Aided Engineering Division, Department of Civil Engineering</p><p class="row__where">National Taiwan University · Taipei</p></li>
+              <li class="row"><p class="label">2023–2027 (expected)</p><p class="row__what">B.S., Civil Engineering</p><p class="row__where">National Taiwan University · Taipei</p></li>
             </ol>
-            <h3 class="cv__h cv__h--next">Activities and talks</h3>
-            <ol class="timeline">
-              <li><span class="timeline__when">2026</span><p class="timeline__what">TSA 2026 international exchange</p><p class="timeline__desc">Took part in an international exchange among students of National Taiwan University, the University of Tokyo and Seoul National University.</p></li>
-              <li><span class="timeline__when">2025</span><p class="timeline__what">ACMT 2025 conference talk</p><p class="timeline__desc">Summarized the methods and results of my DMN/ODMN research, prepared the abstract and slides, and presented them at the conference.</p></li>
+            <h3 class="cv__h cv__h--next label">Activities and talks</h3>
+            <ol class="rows">
+              <li class="row"><p class="label">2026</p><p class="row__what">TSA 2026 international exchange</p><p class="row__desc">Took part in an international exchange among students of National Taiwan University, the University of Tokyo and Seoul National University.</p></li>
+              <li class="row"><p class="label">2025</p><p class="row__what">ACMT 2025 conference talk</p><p class="row__desc">Summarized the methods and results of my DMN/ODMN research, prepared the abstract and slides, and presented them at the conference.</p></li>
             </ol>
           </div>
-          <div class="toolbox">
-            <h3 class="cv__h">Skills</h3>
+          <div class="skills reveal">
+            <h3 class="cv__h label">Skills</h3>
             <dl>
-              <div><dt>Mechanics</dt><dd>Finite element method · crystal plasticity · computational homogenization · sheet metal forming · texture analysis</dd></div>
-              <div><dt>Software</dt><dd>Abaqus (UMAT, MPI) · DAMASK · MTEX</dd></div>
-              <div><dt>Programming</dt><dd>Python (NumPy, PyTorch, custom FEM) · Fortran · MATLAB · Git</dd></div>
-              <div><dt>Optimization</dt><dd>Integer programming · column generation</dd></div>
+              <div><dt class="label">Mechanics</dt><dd>Finite element method · crystal plasticity · computational homogenization · sheet metal forming · texture analysis</dd></div>
+              <div><dt class="label">Machine learning</dt><dd>Deep material networks (DMN/ODMN) · PyTorch</dd></div>
+              <div><dt class="label">Software</dt><dd>Abaqus (UMAT, MPI) · DAMASK · MTEX</dd></div>
+              <div><dt class="label">Programming</dt><dd>Python (NumPy, PyTorch, custom FEM) · Fortran · MATLAB · Git</dd></div>
+              <div><dt class="label">Optimization</dt><dd>Integer programming · column generation</dd></div>
             </dl>
           </div>
         </div>
@@ -328,22 +359,23 @@
   </main>
 
   <!-- ============ CONTACT ============ -->
-  <footer class="footer" id="contact">
-    <div class="wrap footer__grid">
-      <div>
-        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 C4.5 5.4 7.5 5.4 8.6 7.6 C9.9 9.8 14.1 9.8 15.4 7.6 C16.5 5.4 19.5 5.4 20.5 8 L19 19 C18.8 20.3 18 21 16.8 21 L7.2 21 C6 21 5.2 20.3 5 19 Z"/></svg>
-        <p class="section__num">05</p>
-        <h2 class="footer__h">Get in touch</h2>
-        <p class="footer__p">If you are interested in crystal plasticity, sheet metal forming simulation or multiscale modeling, feel free to write.</p>
-        <a class="footer__mail" href="mailto:ethanlu0302@gmail.com">ethanlu0302@gmail.com</a>
+  <footer id="contact">
+    <section class="contact section--alu" aria-labelledby="contact-h">
+      <div class="wrap contact__grid reveal">
+        <div>
+          <p class="label label--accent">Contact</p>
+          <h2 class="contact__title" id="contact-h">Get in touch.</h2>
+          <p class="contact__p">If you are interested in crystal plasticity, sheet metal forming simulation or multiscale modeling, feel free to write.</p>
+          <a class="contact__mail" href="mailto:ethanlu0302@gmail.com">ethanlu0302@gmail.com</a>
+        </div>
+        <p class="contact__links"><a class="more" href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a><a class="more" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv</a></p>
       </div>
-      <ul class="footer__links">
-        <li><a href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-    <div class="wrap footer__base">
-      <p>© <span id="yr">2026</span> Yi-Ting Lu <span lang="zh-Hant">呂奕廷</span></p>
-      <p>Layout adapted from <a href="https://berrywei.github.io/BerryWei/" target="_blank" rel="noopener">Ting-Ju Wei</a>'s personal website (CC BY 3.0)</p>
+    </section>
+    <div class="footer">
+      <div class="wrap">
+        <p>© <span id="yr">2026</span> Yi-Ting Lu <span lang="zh-Hant">呂奕廷</span></p>
+        <p><a href="../" hreflang="zh-Hant" lang="zh-Hant">中文版</a></p>
+      </div>
     </div>
   </footer>
 

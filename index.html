@@ -3,18 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>呂奕廷 Yi-Ting Lu — 計算力學 · 板金成形模擬</title>
-  <meta name="description" content="呂奕廷（Yi-Ting Lu），國立臺灣大學土木工程學系。用有限元素法與方位感知深層材料網路（ODMN），把晶粒尺度的塑性行為帶進板金成形模擬。">
+  <title>呂奕廷 Yi-Ting Lu — 用神經網路加速跨尺度材料模擬</title>
+  <meta name="description" content="呂奕廷（Yi-Ting Lu），國立臺灣大學土木工程學系。用機器學習與神經網路學習物理、材料科學與固體力學，以深層材料網路（DMN）加速跨尺度材料模擬。">
   <meta name="author" content="呂奕廷 Yi-Ting Lu">
-  <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0D14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1014" media="(prefers-color-scheme: dark)">
   <link rel="alternate" hreflang="zh-Hant" href="https://ting0302coding.github.io/">
   <link rel="alternate" hreflang="en" href="https://ting0302coding.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://ting0302coding.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -26,300 +25,330 @@
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
 
-
-  <header class="topbar" id="top">
-    <div class="wrap topbar__inner">
-      <a class="brand" href="#top">
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="呂奕廷，回到頁首">
         <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 C4.5 5.4 7.5 5.4 8.6 7.6 C9.9 9.8 14.1 9.8 15.4 7.6 C16.5 5.4 19.5 5.4 20.5 8 L19 19 C18.8 20.3 18 21 16.8 21 L7.2 21 C6 21 5.2 20.3 5 19 Z"/></svg>
-        <span class="brand__name">Yi-Ting Lu</span>
+        呂奕廷
       </a>
-      <nav class="nav" aria-label="主選單">
-        <button class="nav__toggle" aria-expanded="false" aria-controls="nav-list"><span class="sr">選單</span><span aria-hidden="true"></span></button>
-        <ul id="nav-list">
-          <li><a href="#research">研究</a></li>
-          <li><a href="#publications">論文與發表</a></li>
-          <li><a href="#cv">學經歷</a></li>
-          <li><a href="#contact">聯絡</a></li>
-        </ul>
-      </nav>
-      <a class="lang" href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
-      <button class="theme" type="button" aria-label="切換深色模式">
-        <svg class="theme__sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
-        <svg class="theme__moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+      <ul class="nav__links" aria-label="主選單">
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#research">研究</a></li>
+        <li><a href="#publications">論文與發表</a></li>
+        <li><a href="#cv">學經歷</a></li>
+        <li><a href="#contact">聯絡</a></li>
+      </ul>
+      <a class="iconbtn lang" href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+      <button class="iconbtn theme" type="button" aria-label="切換深色模式">
+        <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+        <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
       </button>
     </div>
   </header>
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <p class="eyebrow">計算力學 · 晶體塑性 · 板金成形模擬</p>
-          <h1 class="hero__name">Yi-Ting Lu <span class="hero__zh" lang="zh-Hant">呂奕廷</span></h1>
-          <p class="hero__role">國立臺灣大學 土木工程學系 大四 · <span class="nowrap">陳俊杉教授研究室</span><br>
-            2027 年 9 月起就讀碩士班</p>
-          <p class="hero__lede">我用<strong>有限元素法加上深層材料網路</strong>，把晶粒層級的塑性行為帶進板金成形模擬，讓模型能預測軋延板材的方向性，例如杯形引伸時杯口高低不平的制耳。</p>
-          <div class="hero__actions">
-            <a class="btn btn--solid" href="mailto:ethanlu0302@gmail.com">Email</a>
-            <a class="btn" href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a>
-            <!-- 有 CV 之後：放 docs/CV.pdf，再把下面這行取消註解 -->
-            <!-- <a class="btn" href="docs/CV.pdf" target="_blank" rel="noopener">CV</a> -->
-          </div>
+    <!-- ============ 首頁 ============ -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="hero__who"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 C4.5 5.4 7.5 5.4 8.6 7.6 C9.9 9.8 14.1 9.8 15.4 7.6 C16.5 5.4 19.5 5.4 20.5 8 L19 19 C18.8 20.3 18 21 16.8 21 L7.2 21 C6 21 5.2 20.3 5 19 Z"/></svg>呂奕廷 · Yi-Ting Lu</p>
+        <h1 class="hero__title">用神經網路，<br>加速跨尺度材料模擬</h1>
+        <div class="hero__body">
+          <p class="hero__lede">我用<strong>機器學習與神經網路</strong>學習物理、材料科學與固體力學。透過<strong>深層材料網路（DMN）</strong>，晶粒尺度的材料行為可以直接放進大型有限元素分析，讓跨尺度的材料模擬算得更快。</p>
+          <ul class="hero__facts">
+            <li><span class="label">現在</span><span>臺大土木系大四，<span class="nowrap">陳俊杉教授研究室（CMMAi Lab）</span>研究助理</span></li>
+            <li><span class="label">2027.09–</span><span>臺大土木碩士班<span class="nowrap">電腦輔助工程組</span></span></li>
+            <li><span class="label">論文</span><span>FE-ODMN，投稿 <i>Acta Materialia</i> 審查中</span></li>
+          </ul>
+        </div>
+        <div class="hero__actions">
+          <a class="btn" href="mailto:ethanlu0302@gmail.com">寄信給我</a>
+          <a class="more" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">讀 arXiv 論文</a>
+          <a class="more" href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a>
         </div>
 
-        <figure class="hero__media">
-          <video class="autoplay" muted loop playsinline preload="none" poster="media/cupdrawing.webp" width="1280" height="720" aria-label="AA6022-T4 鋁板杯形引伸的 FE-ODMN 模擬動畫：中間是杯子變形，四周是 8 個位置的極圖隨衝程變化">
-            <source src="media/cupdrawing.mp4" type="video/mp4">
-          </video>
-          <figcaption><span class="figno">Fig. 0</span> AA6022-T4 鋁板杯形引伸的 FE-ODMN 模擬。中間是杯子成形過程，兩側是杯口、沖頭圓角、杯底 8 個位置的 {100}、{011}、{111} 極圖，可以看到晶粒方位隨變形一起轉動。</figcaption>
+        <figure class="hero__media reveal">
+          <div class="frame">
+            <video muted loop playsinline preload="metadata" poster="media/dmn-zh.webp?v=3" width="1280" height="720" aria-label="深層材料網路（DMN）原理動畫：全場 RVE 模擬很慢；DMN 把 RVE 拆成層板並對應到一棵二元樹；每個節點把兩塊材料合成一塊等效材料；應變沿樹往下分配、應力往上平均">
+              <source src="media/dmn-zh.mp4?v=3" type="video/mp4">
+            </video>
+            <button class="vidctl" type="button" aria-pressed="true" aria-label="播放影片"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8L12.4 7z"/></svg></button>
+          </div>
+          <figcaption class="caption"><span class="label">動畫</span><span>深層材料網路（DMN）的原理：用一棵二元樹代替昂貴的全場 RVE 模擬，應變往下分配、應力往上平均。自行繪製的示意動畫。</span></figcaption>
+        </figure>
+
+        <!-- 招牌：制耳曲線（示意） -->
+        <figure class="ear reveal" aria-label="示意圖：杯形引伸後杯口高度隨角度變化的四耳曲線，實線是 FE-ODMN，虛線是實驗">
+          <svg viewBox="0 0 1000 124" preserveAspectRatio="none" aria-hidden="true">
+            <line class="ear__axis" x1="40" y1="102" x2="960" y2="102"/>
+            <g class="ear__axis"><line x1="40" y1="98" x2="40" y2="106"/><line x1="270" y1="98" x2="270" y2="106"/><line x1="500" y1="98" x2="500" y2="106"/><line x1="730" y1="98" x2="730" y2="106"/><line x1="960" y1="98" x2="960" y2="106"/></g>
+            <path class="ear__exp" d="M40 33.2L50 35.0L59 38.5L69 43.4L78 49.4L88 56.2L98 63.2L107 70.1L117 76.4L126 81.7L136 85.6L145 88.0L155 88.8L165 87.8L174 85.2L184 81.3L193 76.4L203 70.7L212 64.8L222 59.0L232 53.8L241 49.6L251 46.6L260 45.1L270 45.2L280 46.9L289 50.1L299 54.5L308 59.8L318 65.7L328 71.7L337 77.4L347 82.4L356 86.3L366 88.7L375 89.6L385 88.8L395 86.2L404 82.1L414 76.7L423 70.4L433 63.4L442 56.3L452 49.5L462 43.4L471 38.5L481 35.0L490 33.2L500 33.2L510 35.0L519 38.5L529 43.4L538 49.4L548 56.2L558 63.2L567 70.1L577 76.4L586 81.7L596 85.6L605 88.0L615 88.8L625 87.8L634 85.2L644 81.3L653 76.4L663 70.7L672 64.8L682 59.0L692 53.8L701 49.6L711 46.6L720 45.1L730 45.2L740 46.9L749 50.1L759 54.5L768 59.8L778 65.7L788 71.7L797 77.4L807 82.4L816 86.3L826 88.7L835 89.6L845 88.8L855 86.2L864 82.1L874 76.7L883 70.4L893 63.4L902 56.3L912 49.5L922 43.4L931 38.5L941 35.0L950 33.2L960 33.2"/>
+            <path class="ear__sim" d="M40 36.0L50 36.8L59 39.1L69 42.7L78 47.5L88 53.1L98 59.2L107 65.3L117 71.0L126 76.0L136 80.0L145 82.7L155 84.0L165 83.8L174 82.1L184 79.1L193 75.0L203 70.1L212 64.8L222 59.5L232 54.5L241 50.1L251 46.8L260 44.7L270 44.0L280 44.7L289 46.8L299 50.1L308 54.5L318 59.5L328 64.8L337 70.1L347 75.0L356 79.1L366 82.1L375 83.8L385 84.0L395 82.7L404 80.0L414 76.0L423 71.0L433 65.3L442 59.2L452 53.1L462 47.5L471 42.7L481 39.1L490 36.8L500 36.0L510 36.8L519 39.1L529 42.7L538 47.5L548 53.1L558 59.2L567 65.3L577 71.0L586 76.0L596 80.0L605 82.7L615 84.0L625 83.8L634 82.1L644 79.1L653 75.0L663 70.1L672 64.8L682 59.5L692 54.5L701 50.1L711 46.8L720 44.7L730 44.0L740 44.7L749 46.8L759 50.1L768 54.5L778 59.5L788 64.8L797 70.1L807 75.0L816 79.1L826 82.1L835 83.8L845 84.0L855 82.7L864 80.0L874 76.0L883 71.0L893 65.3L902 59.2L912 53.1L922 47.5L931 42.7L941 39.1L950 36.8L960 36.0"/>
+          </svg>
+          <div class="ear__ticks label" aria-hidden="true"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
+          <figcaption class="label"><span>杯口高度 vs. 與軋延方向夾角（示意）</span><span class="key">FE-ODMN</span><span class="key key--exp">實驗</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" aria-labelledby="about-h">
-      <div class="wrap grid-side">
-        <header class="section__head">
-          <p class="section__num">01</p>
-          <h2 id="about-h">關於我</h2>
+    <!-- ============ 關於我 ============ -->
+    <section class="section section--alu" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <h2 class="section__title" id="about-h">關於我</h2>
         </header>
-        <div class="about">
+        <div class="about reveal">
           <img class="about__photo" src="media/portrait.webp" width="600" height="790" alt="呂奕廷在雪地裡和國王企鵝合照，比著 YA" loading="lazy" decoding="async">
           <div class="prose">
             <p>我是臺大土木系大四學生，2025 年 6 月起在<strong>陳俊杉教授研究室</strong>（CMMAi Lab）擔任大學部研究助理，做計算力學研究。2025、2026 兩年暑假都參加了 CAE 暑期實習；2026 年和魏廷儒博士一起把方位感知深層材料網路（ODMN）寫成 Abaqus UMAT，用來模擬 AA6022-T4 鋁板的杯形引伸。</p>
             <p>這類問題的難處在於：板材軋延後，各方向的強度不一樣，傳統的 Mises 模型假設各方向相同，算不出這種差異；直接做晶體塑性全場模擬雖然準，但成形分析每個積分點都要算，計算量太大。ODMN 是兩者之間的折衷：用一個小型網路代表整個晶粒集合，保留方位資訊，速度卻快很多。</p>
             <p>我主要負責有限元素模型、接觸設定、收斂調校、UMAT 銜接和後處理。目前也在把同一套方法延伸到雙相鋼和 TWIP/TRIP 相變材料。我也自己寫過黏彈性材料的 Python 有限元素程式，做過 3D IC 封裝的熱膨脹模擬。</p>
             <ul class="tags" aria-label="研究興趣">
-              <li>晶體塑性</li><li>深層材料網路（ODMN）</li><li>板金成形</li><li>杯形引伸與制耳</li><li>織構與 RVE 重建</li><li>Abaqus UMAT</li><li>DAMASK</li><li>Python FEM</li>
+              <li>晶體塑性</li><li>深層材料網路（DMN／ODMN）</li><li>板金成形</li><li>杯形引伸與制耳</li><li>織構與 RVE 重建</li><li>Abaqus UMAT</li><li>DAMASK</li><li>Python FEM</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ RESEARCH ============ -->
-    <section class="section section--alt" id="research" aria-labelledby="research-h">
+    <!-- ============ 研究 ============ -->
+    <section class="section" id="research" aria-labelledby="research-h">
       <div class="wrap">
-        <header class="section__head section__head--wide">
-          <p class="section__num">02</p>
-          <h2 id="research-h">研究</h2>
-          <p class="section__lede">從實驗的織構資料出發，建立代表性體積元素（RVE），訓練 ODMN，再把它放進有限元素成形分析。前四個專案依這條流程排列，最後一個是 3D IC 封裝的熱膨脹模擬。</p>
+        <header class="section__head reveal">
+          <p class="label label--accent">研究</p>
+          <h2 class="section__title" id="research-h">把晶粒尺度的物理，<br>帶進板金成形模擬</h2>
+          <p class="section__lede">從實驗的織構資料出發，建立代表性體積元素（RVE），訓練 ODMN，再把它放進有限元素成形分析。每個專案都標了它在這條流程裡的位置；最後一個 3D IC 封裝的熱膨脹模擬屬於另一條線。</p>
         </header>
 
-        <!-- Project 1: FE-ODMN cup drawing -->
-        <article class="project project--wide" id="r-feodmn">
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 CAE 暑期實習</span> <span class="badge badge--soft">Acta Materialia 審查中</span> <a class="badge badge--soft" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv 預印本</a></p>
-            <h3>FE-ODMN：AA6022-T4 鋁板杯形引伸的兩尺度模擬</h3>
-            <p>以 Barrett &amp; Knezevic（2019）的 AA6022-T4 拉杯實驗為對照，把 ODMN 當作晶體塑性的代理模型，用 Fortran UMAT 嵌入 Abaqus/Standard，完整模擬引伸、卸模、回彈三個分析步。r 值沒有拿來擬合，是直接從織構預測出來的。</p>
-            <ul class="metrics">
-              <li><b>3.5%</b><span>七個方向 r 值的平均誤差</span></li>
-              <li><b>112.1 kN</b><span>沖頭力峰值（實驗 105.5 kN）</span></li>
-              <li><b>12× / 100×</b><span>比文獻 FE-EPSC 快（壁鐘／核心時數）</span></li>
-            </ul>
-            <p class="project__next">還在處理的問題：模擬的平均杯高 50.5 mm，比實驗的 55.1 mm 低約 8%，制耳的高低順序也還沒完全對上實驗。</p>
-          </div>
-          <div class="project__media project__media--below">
-            <figure>
-              <img src="media/fe-odmn-result.webp" width="2000" height="922" alt="FE-ODMN 結果：左右是杯子 8 個位置的極圖，中間是等效應變雲圖，右側三張圖比較實驗與模擬的沖頭力、杯高輪廓、壁厚分布" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 1</span> 左與中：杯口、沖頭圓角、杯底 8 個位置（a–h）的極圖，以及最大主應變雲圖。右：沖頭力、杯高輪廓、壁厚分布，虛線是實驗、實線是 FE-ODMN。實驗數據取自 Barrett &amp; Knezevic（2019）。四分之一模型，板料 27,676 個 C3D8R 元素。</figcaption>
-            </figure>
-          </div>
-        </article>
+        <ol class="pipeline reveal" aria-label="研究流程">
+          <li>織構資料<small>論文極圖 → 方位分布函數</small></li>
+          <li>RVE 與全場模擬<small>Voronoi RVE、DAMASK</small></li>
+          <li>ODMN 訓練<small>逼近全場模擬的代理模型</small></li>
+          <li>成形分析<small>Abaqus UMAT</small></li>
+        </ol>
 
-        <!-- Project 2: texture to RVE -->
-        <article class="project" id="r-rve">
-          <div class="project__media">
-            <figure>
-              <img src="media/rve-2000.webp" width="900" height="900" alt="64×64×64 體素的週期性 Voronoi RVE，每種顏色代表一顆晶粒" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 2</span> 由極圖反演重建的 RVE：64³ 體素、2,000 個加權方位，每種顏色是一顆晶粒。</figcaption>
+        <div class="projects">
+          <!-- FE-ODMN -->
+          <article class="proj reveal" id="r-feodmn">
+            <figure class="proj__media">
+              <div class="frame">
+                <video muted loop playsinline preload="none" poster="media/cupdrawing.webp" width="1280" height="720" aria-label="AA6022-T4 鋁板杯形引伸的 FE-ODMN 模擬動畫：中間是杯子變形，四周是 8 個位置的極圖隨衝程變化">
+                  <source src="media/cupdrawing.mp4" type="video/mp4">
+                </video>
+                <button class="vidctl" type="button" aria-pressed="true" aria-label="播放影片"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8L12.4 7z"/></svg></button>
+              </div>
+              <figcaption><span class="figno">Fig. 0</span>杯子成形過程，兩側是杯口、沖頭圓角、杯底 8 個位置的 {100}、{011}、{111} 極圖，可以看到晶粒方位隨變形一起轉動。</figcaption>
             </figure>
-          </div>
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026</span></p>
-            <h3>從論文極圖重建織構與 RVE</h3>
-            <p>手上沒有原始 EBSD 資料時，先把論文裡的極圖數位化，用 Richardson–Lucy 反演求出方位分布函數（ODF），再取樣成加權方位、建立週期性 Voronoi RVE，最後用 DAMASK 全場譜方法對照論文的四組實驗。晶粒數從 400 到 6,000 做過收斂掃描。</p>
-            <ul class="metrics">
-              <li><b>2,000</b><span>加權方位（收斂掃描後選定）</span></li>
-              <li><b>64³</b><span>體素 RVE</span></li>
-              <li><b>+0.305</b><span>平面異向性 Δr（實驗 +0.284）</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Project 3: dual-phase steel -->
-        <article class="project project--flip" id="r-dp">
-          <div class="project__media">
-            <figure>
-              <img src="media/dp-odmn-dns.webp" width="1600" height="677" alt="雙相鋼拉伸應力應變曲線：(a) 整體，DNS 圓點與 ODMN 曲線重疊；(b) 肥粒鐵與變韌鐵各相" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 3</span> 雙相鋼單軸拉伸。(a) 整體應力應變，圓點是 DNS，曲線是 5 個不同訓練種子的 ODMN；(b) 肥粒鐵與變韌鐵各相的應力。</figcaption>
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">流程 4 · 成形分析</span><span class="chip">2026 CAE 暑期實習</span><span class="chip chip--plain">Acta Materialia 審查中</span><a class="chip" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv 預印本 ›</a></p>
+                <h3>FE-ODMN：<span class="nowrap">AA6022-T4 鋁板</span><span class="nowrap">杯形引伸的兩尺度模擬</span></h3>
+                <p class="proj__body">以 Barrett &amp; Knezevic（2019）的 AA6022-T4 拉杯實驗為對照，把 ODMN 當作晶體塑性的代理模型，用 Fortran UMAT 嵌入 Abaqus/Standard，完整模擬引伸、卸模、回彈三個分析步。r 值沒有拿來擬合，是直接從織構預測出來的。</p>
+                <p class="proj__note"><b>還在處理：</b>模擬的平均杯高 50.5 mm，比實驗的 55.1 mm 低約 8%，制耳的高低順序也還沒完全對上實驗。</p>
+              </div>
+              <dl class="readout">
+                <div><dt>3.5%</dt><dd>七個方向 r 值的平均誤差</dd></div>
+                <div><dt>112.1 kN</dt><dd>沖頭力峰值（實驗 105.5 kN）</dd></div>
+                <div><dt>12× / 100×</dt><dd>比文獻 FE-EPSC 快（壁鐘／核心時數）</dd></div>
+              </dl>
+            </div>
+            <figure class="proj__fig">
+              <button class="zoom" type="button" aria-label="放大 Fig. 1"><img src="media/fe-odmn-result.webp" width="2000" height="922" alt="FE-ODMN 結果：左右是杯子 8 個位置的極圖，中間是最大主應變雲圖，右側三張圖比較實驗與模擬的沖頭力、杯高輪廓、壁厚分布" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 1</span>左與中：杯口、沖頭圓角、杯底 8 個位置（a–h）的極圖，以及最大主應變雲圖。右：沖頭力、杯高輪廓、壁厚分布，虛線是實驗、實線是 FE-ODMN。實驗數據取自 Barrett &amp; Knezevic（2019）。四分之一模型，板料 27,676 個 C3D8R 元素。點圖可放大。</figcaption>
             </figure>
-          </div>
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 · 進行中</span></p>
-            <h3>雙相鋼 ODMN：兩相材料的代理模型</h3>
-            <p>重現 Gallardo-Basile 等人（2023）的肥粒鐵／變韌鐵雙相鋼模擬。先自己建 RVE 跑 DAMASK 全場模擬（DNS），確認和論文一致，再訓練 ODMN 去逼近 DNS。目前完成拉伸驗證，下一步是放進成形分析。</p>
-            <ul class="metrics">
-              <li><b>437 / 434</b><span>降伏強度 MPa（本研究 DNS／論文）</span></li>
-              <li><b>−6.7 MPa</b><span>ODMN 相對 DNS 的平均偏差（約 1.2%）</span></li>
-              <li><b>160 顆</b><span>晶粒，64³ RVE，相比 25/75</span></li>
-            </ul>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 4: TWIP/TRIP -->
-        <article class="project project--wide" id="r-twip">
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 · 進行中</span></p>
-            <h3>ODMN 接上 TWIP／TRIP 相變</h3>
-            <p>高錳鋼變形時會產生雙晶和麻田散鐵相變，強度隨溫度變化很大。參考 Wong 等人（2016）的 Fe-22Mn-0.6C，用 DAMASK 的 dislotwin 模型產生 DNS 資料，測試 ODMN 能不能在 7 個溫度下都追上 DNS 的應力和雙晶分率。</p>
-            <ul class="metrics">
-              <li><b>7</b><span>個溫度，123–773 K</span></li>
-              <li><b>3–5%</b><span>ODMN 應力比 DNS 偏低</span></li>
-              <li><b>12×</b><span>32 節點 ODMN 比 DNS 快</span></li>
-            </ul>
-          </div>
-          <div class="project__media project__media--below">
-            <figure>
-              <img src="media/twip-stress.webp" width="2000" height="261" alt="7 個溫度下的真應力–真應變曲線，比較 DNS、ODMN 與論文" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 4</span> 123 K 到 773 K 的真應力–真應變。實線：DNS；虛線：ODMN 平均；色帶：ODMN 最小–最大範圍；灰線與 × ：Wong（2016）的模擬與實驗。</figcaption>
+          <!-- 織構與 RVE -->
+          <article class="proj reveal" id="r-rve">
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">流程 1–2 · 織構與 RVE</span><span class="chip">2026</span></p>
+                <h3>從論文極圖重建織構與 RVE</h3>
+                <p class="proj__body">手上沒有原始 EBSD 資料時，先把論文裡的極圖數位化，用 Richardson–Lucy 反演求出方位分布函數（ODF），再取樣成加權方位、建立週期性 Voronoi RVE，最後用 DAMASK 全場譜方法對照論文的四組實驗。晶粒數從 400 到 6,000 做過收斂掃描。</p>
+                <dl class="readout readout--inline">
+                  <div><dt>2,000</dt><dd>加權方位（收斂掃描後選定）</dd></div>
+                  <div><dt>64³</dt><dd>體素 RVE</dd></div>
+                  <div><dt>+0.305</dt><dd>平面異向性 Δr（實驗 +0.284）</dd></div>
+                </dl>
+              </div>
+              <figure class="proj__side">
+                <button class="zoom" type="button" aria-label="放大 Fig. 2"><img src="media/rve-2000.webp" width="900" height="900" alt="64×64×64 體素的週期性 Voronoi RVE，每種顏色代表一顆晶粒" loading="lazy" decoding="async"></button>
+                <figcaption><span class="figno">Fig. 2</span>由極圖反演重建的 RVE：64³ 體素、2,000 個加權方位，每種顏色是一顆晶粒。</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- 雙相鋼 -->
+          <article class="proj reveal" id="r-dp">
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">流程 2–3 · RVE 與 ODMN</span><span class="chip">2026 · 進行中</span></p>
+                <h3>雙相鋼 ODMN：兩相材料的代理模型</h3>
+                <p class="proj__body">重現 Gallardo-Basile 等人（2023）的肥粒鐵／變韌鐵雙相鋼模擬。先自己建 RVE 跑 DAMASK 全場模擬（DNS），確認和論文一致，再訓練 ODMN 去逼近 DNS。目前完成拉伸驗證，下一步是放進成形分析。</p>
+              </div>
+              <dl class="readout">
+                <div><dt>437 / 434</dt><dd>降伏強度 MPa（本研究 DNS／論文）</dd></div>
+                <div><dt>−6.7 MPa</dt><dd>ODMN 相對 DNS 的平均偏差（約 1.2%）</dd></div>
+                <div><dt>160 顆</dt><dd>晶粒，64³ RVE，相比 25/75</dd></div>
+              </dl>
+            </div>
+            <figure class="proj__fig proj__fig--narrow">
+              <button class="zoom" type="button" aria-label="放大 Fig. 3"><img src="media/dp-odmn-dns.webp" width="1600" height="677" alt="雙相鋼拉伸應力應變曲線：(a) 整體，DNS 圓點與 ODMN 曲線重疊；(b) 肥粒鐵與變韌鐵各相" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 3</span>雙相鋼單軸拉伸。(a) 整體應力應變，圓點是 DNS，曲線是 5 個不同訓練種子的 ODMN；(b) 肥粒鐵與變韌鐵各相的應力。</figcaption>
             </figure>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 5: 3D IC thermal expansion -->
-        <article class="project project--wide" id="r-3dic">
-          <div class="project__body">
-            <p class="project__venue"><span class="badge">2026 · 論文重現</span></p>
-            <h3>3D IC 封裝的熱膨脹模擬</h3>
-            <p>參考 Cheng 等人（2020，IEEE Access）的等效建模與子模型方法，在 Abaqus 重建堆疊式 3D IC 組件，包含堆疊晶片、矽穿孔（TSV）、底部填充膠（underfill）、微凸塊和中介層。我建立巨觀組件模型與網格，跑熱膨脹模擬，從組件和剖面兩個角度檢查應變分布，也完成了微觀材料模型的訓練。</p>
-          </div>
-          <div class="project__media project__media--below">
-            <figure>
-              <img src="media/3dic-strain.webp" width="1600" height="503" alt="Abaqus 3D IC 熱膨脹模擬結果：左邊是堆疊組件的立體圖，右邊是剖面圖，顏色表示最大主應變" loading="lazy" decoding="async">
-              <figcaption><span class="figno">Fig. 5</span> 我的 Abaqus 結果。左：整個組件；右：剖面。顏色是最大主應變（E, Max. Principal，無因次），本例最大約 1.75×10⁻³。</figcaption>
+          <!-- TWIP/TRIP -->
+          <article class="proj reveal" id="r-twip">
+            <div class="proj__grid">
+              <div>
+                <p class="proj__stage"><span class="stage">流程 3 · ODMN 訓練</span><span class="chip">2026 · 進行中</span></p>
+                <h3>ODMN 接上 TWIP／TRIP 相變</h3>
+                <p class="proj__body">高錳鋼變形時會產生雙晶和麻田散鐵相變，強度隨溫度變化很大。參考 Wong 等人（2016）的 Fe-22Mn-0.6C，用 DAMASK 的 dislotwin 模型產生 DNS 資料，測試 ODMN 能不能在 7 個溫度下都追上 DNS 的應力和雙晶分率。</p>
+              </div>
+              <dl class="readout">
+                <div><dt>7</dt><dd>個溫度，123–773 K</dd></div>
+                <div><dt>3–5%</dt><dd>ODMN 應力比 DNS 偏低</dd></div>
+                <div><dt>12×</dt><dd>32 節點 ODMN 比 DNS 快</dd></div>
+              </dl>
+            </div>
+            <figure class="proj__fig">
+              <button class="zoom" type="button" aria-label="放大 Fig. 4"><img src="media/twip-stress.webp" width="2000" height="261" alt="7 個溫度下的真應力–真應變曲線，比較 DNS、ODMN 與論文" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 4</span>123 K 到 773 K 的真應力–真應變。實線：DNS；虛線：ODMN 平均；色帶：ODMN 最小–最大範圍；灰線與 ×：Wong（2016）的模擬與實驗。</figcaption>
             </figure>
-          </div>
-        </article>
+          </article>
 
-        <h3 class="subhead">其他專案</h3>
+          <!-- 3D IC -->
+          <article class="proj reveal" id="r-3dic">
+            <figure class="proj__media">
+              <button class="zoom" type="button" aria-label="放大 Fig. 5"><img src="media/3dic-strain.webp" width="1600" height="503" alt="Abaqus 3D IC 熱膨脹模擬結果：左邊是堆疊組件的立體圖，右邊是剖面圖，顏色表示最大主應變" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 5</span>我的 Abaqus 結果。左：整個組件；右：剖面。顏色是最大主應變（E, Max. Principal，無因次），本例最大約 1.75×10⁻³。</figcaption>
+            </figure>
+            <div class="proj__grid proj__grid--solo">
+              <div>
+                <p class="proj__stage"><span class="stage">另一條線 · 電子封裝</span><span class="chip">2026 · 論文重現</span></p>
+                <h3>3D IC 封裝的熱膨脹模擬</h3>
+                <p class="proj__body">參考 Cheng 等人（2020，IEEE Access）的等效建模與子模型方法，在 Abaqus 重建堆疊式 3D IC 組件，包含堆疊晶片、矽穿孔（TSV）、底部填充膠（underfill）、微凸塊和中介層。我建立巨觀組件模型與網格，跑熱膨脹模擬，從組件和剖面兩個角度檢查應變分布，也完成了微觀材料模型的訓練。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal">其他專案</h3>
         <div class="cards">
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">研究 · CMMAi Lab</p>
-              <h4>黏彈性材料的 Python 有限元素程式</h4>
-              <p>自己寫 Python 有限元素程式，用 Prony 級數描述黏彈性材料；再建 Abaqus 參考模型，比對先施加負載再保持（ramp-and-hold）時的應力鬆弛反應。</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">研究 · CMMAi Lab</p>
+            <h4>黏彈性材料的 Python 有限元素程式</h4>
+            <p>自己寫 Python 有限元素程式，用 Prony 級數描述黏彈性材料；再建 Abaqus 參考模型，比對先施加負載再保持（ramp-and-hold）時的應力鬆弛反應。</p>
           </article>
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">作業研究期末專案 · CIE 5015</p>
-              <h4>3D 列印批次排程</h4>
-              <p>把列印件分批放進列印機，目標是總列印時間最短。用 0–1 整數規劃加上 column generation 求解，14 個算例全部達到面積下界。</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">作業研究期末專案 · CIE 5015</p>
+            <h4>3D 列印批次排程</h4>
+            <p>把列印件分批放進列印機，目標是總列印時間最短。用 0–1 整數規劃加上 column generation 求解，14 個算例全部達到面積下界。</p>
           </article>
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">能源工程 · 課程競賽</p>
-              <h4>BEAT 儲能調度競賽</h4>
-              <p>為儲能系統設計充放電調度策略，參加課程的公開排行榜競賽。</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">能源工程 · 課程競賽</p>
+            <h4>BEAT 儲能調度競賽</h4>
+            <p>為儲能系統設計充放電調度策略，參加課程的公開排行榜競賽。</p>
           </article>
-          <article class="card">
-            <div class="card__body">
-              <p class="card__meta">課程團隊專案</p>
-              <h4>北士科智慧水岸</h4>
-              <p>以「2040 年智慧工程示範場域」為題，規劃水岸園區的四大系統。</p>
-            </div>
+          <article class="card reveal">
+            <p class="label">課程團隊專案</p>
+            <h4>北士科智慧水岸</h4>
+            <p>以「2040 年智慧工程示範場域」為題，規劃水岸園區的四大系統。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ PUBLICATIONS ============ -->
-    <section class="section" id="publications" aria-labelledby="pubs-h">
-      <div class="wrap grid-side">
-        <header class="section__head">
-          <p class="section__num">03</p>
-          <h2 id="pubs-h">論文與發表</h2>
+    <!-- ============ 論文與發表 ============ -->
+    <section class="section section--alu" id="publications" aria-labelledby="pubs-h">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="label label--accent">論文與發表</p>
+          <h2 class="section__title" id="pubs-h">期刊、研討會與海報</h2>
         </header>
-        <div>
-          <div class="tabs" role="tablist" aria-label="發表類型">
-            <button role="tab" aria-selected="true" aria-controls="pub-journal" id="tab-journal">期刊論文 <span>1</span></button>
-            <button role="tab" aria-selected="false" aria-controls="pub-conf" id="tab-conf" tabindex="-1">研討會與海報 <span>3</span></button>
-          </div>
-          <div role="tabpanel" id="pub-journal" aria-labelledby="tab-journal" tabindex="0">
-            <ol class="pubs" reversed>
-              <li class="pub">
-                <button class="pub__fig" type="button" data-full="media/fe-odmn-result.webp" aria-label="放大：FE-ODMN 杯形引伸結果"><img class="pub__thumb" width="560" height="350" src="media/fe-odmn-result.webp" alt="" loading="lazy" decoding="async"></button>
-                <div>
-                  <p class="pub__title">FE-ODMN: A two-scale crystal-plasticity framework for AA6022-T4 aluminum sheet deep drawing</p>
-                  <p class="pub__authors">T.-J. Wei, G.-C. Li, <b>Y.-T. Lu</b>, C.-S. Chen</p>
-                  <p class="pub__venue"><a href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv:2611.38842</a> · 2026 · 投稿 <i>Acta Materialia</i> <span class="pill">Under review</span></p>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <div role="tabpanel" id="pub-conf" aria-labelledby="tab-conf" tabindex="0" hidden>
-            <ol class="pubs pubs--conf" reversed>
-              <li class="pub"><div>
+        <div class="pubgroup reveal">
+          <h3 class="pubgroup__h label">期刊論文</h3>
+          <ol class="pubs">
+            <li class="pub">
+              <p class="pub__when label">2026</p>
+              <div>
+                <p class="pub__title">FE-ODMN: A two-scale crystal-plasticity framework for AA6022-T4 aluminum sheet deep drawing</p>
+                <p class="pub__authors">T.-J. Wei, G.-C. Li, <b>Y.-T. Lu</b>, C.-S. Chen</p>
+                <p class="pub__venue">arXiv:2611.38842 · 投稿 <i>Acta Materialia</i>，審查中</p>
+                <p class="pub__links"><a class="chip" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv ›</a></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="pubgroup reveal">
+          <h3 class="pubgroup__h label">研討會與海報</h3>
+          <ol class="pubs">
+            <li class="pub">
+              <p class="pub__when label">2027.03</p>
+              <div>
                 <p class="pub__title">Toward digital twins of metal forming: efficient polycrystalline multiscale simulation with deep material networks</p>
                 <p class="pub__authors">G.-C. Li, <b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
-                <p class="pub__venue"><i>Digital Twins in Engineering (DTE 2027)</i> · Yokohama, Japan · Mar 2027 <span class="pill">Upcoming</span></p>
-              </div></li>
-              <li class="pub"><div>
+                <p class="pub__venue"><i>Digital Twins in Engineering (DTE 2027)</i> · 日本橫濱 <span class="chip chip--plain">即將發表</span></p>
+              </div>
+            </li>
+            <li class="pub">
+              <p class="pub__when label">2026.10</p>
+              <div>
                 <p class="pub__title">Finite Element Cup Drawing Simulation Using Orientation-Aware Deep Material Networks (FE-ODMN)</p>
                 <p class="pub__authors"><b>Y.-T. Lu</b>, T.-J. Wei, C.-S. Chen</p>
-                <p class="pub__venue"><i>ACMT 2026 &amp; BEM17</i> · MS02 計算力學中的 AI/ML 應用 · 2026 年 10 月 · 研討會摘要</p>
-              </div></li>
-              <li class="pub"><div>
+                <p class="pub__venue"><i>ACMT 2026 &amp; BEM17</i> · MS02 計算力學中的 AI/ML 應用 · 研討會摘要</p>
+              </div>
+            </li>
+            <li class="pub">
+              <p class="pub__when label">2026</p>
+              <div>
                 <p class="pub__title">方位感知深層材料網路之兩尺度有限元框架（海報）</p>
                 <p class="pub__authors"><b>呂奕廷</b>、魏廷儒、陳俊杉</p>
                 <p class="pub__venue">2026 CAE 暑期實習期末海報</p>
-              </div></li>
-            </ol>
-          </div>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ============ CV ============ -->
-    <section class="section section--alt" id="cv" aria-labelledby="cv-h">
-      <div class="wrap grid-side">
-        <header class="section__head">
-          <p class="section__num">04</p>
-          <h2 id="cv-h">學經歷與技能</h2>
+    <!-- ============ 學經歷 ============ -->
+    <section class="section" id="cv" aria-labelledby="cv-h">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="label label--accent">學經歷</p>
+          <h2 class="section__title" id="cv-h">經歷、學歷與技能</h2>
         </header>
         <div class="cv">
-          <div>
-            <h3 class="cv__h">經歷</h3>
-            <ol class="timeline">
-              <li><span class="timeline__when">2026 年 7–8 月</span><p class="timeline__what">CAE 暑期實習生：多尺度金屬沖壓模擬</p><p class="timeline__where">土木工程學系電腦輔助工程組 · 國立臺灣大學</p><p class="timeline__desc">FE-ODMN 杯形引伸模擬：有限元素模型、接觸、收斂調校、UMAT 銜接與後處理。</p></li>
-              <li><span class="timeline__when">2025 年 6 月 – 現在</span><p class="timeline__what">大學部研究助理</p><p class="timeline__where">CMMAi Lab（陳俊杉教授研究室）· 國立臺灣大學</p><p class="timeline__desc">織構重建、雙相鋼與相變材料的 ODMN；黏彈性 Python 有限元素程式；3D IC 熱膨脹模擬。</p></li>
-              <li><span class="timeline__when">2025 年 6–8 月</span><p class="timeline__what">CAE 暑期實習生：深層材料網路</p><p class="timeline__where">土木工程學系電腦輔助工程組 · 國立臺灣大學</p><p class="timeline__desc">實習主題為深層材料網路（DMN）。</p></li>
+          <div class="reveal">
+            <h3 class="cv__h label">經歷</h3>
+            <ol class="rows">
+              <li class="row"><p class="label">2026.07–08</p><p class="row__what">CAE 暑期實習生：多尺度金屬沖壓模擬</p><p class="row__where">國立臺灣大學 土木工程學系電腦輔助工程組</p><p class="row__desc">FE-ODMN 杯形引伸模擬：有限元素模型、接觸、收斂調校、UMAT 銜接與後處理。</p></li>
+              <li class="row"><p class="label">2025.06–現在</p><p class="row__what">大學部研究助理</p><p class="row__where">CMMAi Lab（陳俊杉教授研究室）· 國立臺灣大學</p><p class="row__desc">織構重建、雙相鋼與相變材料的 ODMN；黏彈性 Python 有限元素程式；3D IC 熱膨脹模擬。</p></li>
+              <li class="row"><p class="label">2025.06–08</p><p class="row__what">CAE 暑期實習生：深層材料網路</p><p class="row__where">國立臺灣大學 土木工程學系電腦輔助工程組</p><p class="row__desc">實習主題為深層材料網路（DMN）。</p></li>
             </ol>
           </div>
-          <div>
-            <h3 class="cv__h">學歷</h3>
-            <ol class="timeline">
-              <li><span class="timeline__when">2027 年 9 月起</span><p class="timeline__what">碩士班</p></li>
-              <li><span class="timeline__when">2023 – 2027（預計）</span><p class="timeline__what">學士，土木工程</p><p class="timeline__where">國立臺灣大學 · 臺北</p></li>
+          <div class="reveal">
+            <h3 class="cv__h label">學歷</h3>
+            <ol class="rows">
+              <li class="row"><p class="label">2027.09–</p><p class="row__what">碩士班，土木工程學系電腦輔助工程組</p><p class="row__where">國立臺灣大學 · 臺北</p></li>
+              <li class="row"><p class="label">2023–2027（預計）</p><p class="row__what">學士，土木工程學系</p><p class="row__where">國立臺灣大學 · 臺北</p></li>
             </ol>
-            <h3 class="cv__h cv__h--next">活動與報告</h3>
-            <ol class="timeline">
-              <li><span class="timeline__when">2026</span><p class="timeline__what">TSA 2026 國際交流</p><p class="timeline__desc">參與臺大、東京大學、首爾大學三校學生的國際交流活動。</p></li>
-              <li><span class="timeline__when">2025</span><p class="timeline__what">ACMT 2025 研討會報告</p><p class="timeline__desc">整理 DMN／ODMN 研究的方法與結果，製作摘要和簡報，並在研討會現場報告。</p></li>
+            <h3 class="cv__h cv__h--next label">活動與報告</h3>
+            <ol class="rows">
+              <li class="row"><p class="label">2026</p><p class="row__what">TSA 2026 國際交流</p><p class="row__desc">參與臺大、東京大學、首爾大學三校學生的國際交流活動。</p></li>
+              <li class="row"><p class="label">2025</p><p class="row__what">ACMT 2025 研討會報告</p><p class="row__desc">整理 DMN／ODMN 研究的方法與結果，製作摘要和簡報，並在研討會現場報告。</p></li>
             </ol>
           </div>
-          <div class="toolbox">
-            <h3 class="cv__h">技能</h3>
+          <div class="skills reveal">
+            <h3 class="cv__h label">技能</h3>
             <dl>
-              <div><dt>力學</dt><dd>有限元素法 · 晶體塑性 · 計算均質化 · 板金成形 · 織構分析</dd></div>
-              <div><dt>軟體</dt><dd>Abaqus（UMAT、MPI）· DAMASK · MTEX</dd></div>
-              <div><dt>程式</dt><dd>Python（NumPy、PyTorch、自寫 FEM）· Fortran · MATLAB · Git</dd></div>
-              <div><dt>最佳化</dt><dd>整數規劃 · Column generation</dd></div>
+              <div><dt class="label">力學</dt><dd>有限元素法 · 晶體塑性 · 計算均質化 · 板金成形 · 織構分析</dd></div>
+              <div><dt class="label">機器學習</dt><dd>深層材料網路（DMN／ODMN）· PyTorch</dd></div>
+              <div><dt class="label">軟體</dt><dd>Abaqus（UMAT、MPI）· DAMASK · MTEX</dd></div>
+              <div><dt class="label">程式</dt><dd>Python（NumPy、PyTorch、自寫 FEM）· Fortran · MATLAB · Git</dd></div>
+              <div><dt class="label">最佳化</dt><dd>整數規劃 · Column generation</dd></div>
             </dl>
           </div>
         </div>
@@ -328,23 +357,24 @@
 
   </main>
 
-  <!-- ============ CONTACT ============ -->
-  <footer class="footer" id="contact">
-    <div class="wrap footer__grid">
-      <div>
-        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 C4.5 5.4 7.5 5.4 8.6 7.6 C9.9 9.8 14.1 9.8 15.4 7.6 C16.5 5.4 19.5 5.4 20.5 8 L19 19 C18.8 20.3 18 21 16.8 21 L7.2 21 C6 21 5.2 20.3 5 19 Z"/></svg>
-        <p class="section__num">05</p>
-        <h2 class="footer__h">聯絡我</h2>
-        <p class="footer__p">對晶體塑性、板金成形模擬、多尺度模型有興趣的話，歡迎來信交流。</p>
-        <a class="footer__mail" href="mailto:ethanlu0302@gmail.com">ethanlu0302@gmail.com</a>
+  <!-- ============ 聯絡 ============ -->
+  <footer id="contact">
+    <section class="contact section--alu" aria-labelledby="contact-h">
+      <div class="wrap contact__grid reveal">
+        <div>
+          <p class="label label--accent">聯絡</p>
+          <h2 class="contact__title" id="contact-h">歡迎來信交流</h2>
+          <p class="contact__p">對晶體塑性、板金成形模擬、多尺度模型有興趣的話，歡迎來信。</p>
+          <a class="contact__mail" href="mailto:ethanlu0302@gmail.com">ethanlu0302@gmail.com</a>
+        </div>
+        <p class="contact__links"><a class="more" href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a><a class="more" href="https://arxiv.org/abs/2611.38842" target="_blank" rel="noopener">arXiv</a></p>
       </div>
-      <ul class="footer__links">
-        <li><a href="https://github.com/ting0302coding" target="_blank" rel="noopener">GitHub</a></li>
-      </ul>
-    </div>
-    <div class="wrap footer__base">
-      <p>© <span id="yr">2026</span> 呂奕廷 Yi-Ting Lu</p>
-      <p>版面改自 <a href="https://berrywei.github.io/BerryWei/" target="_blank" rel="noopener">Ting-Ju Wei</a> 的個人網站（CC BY 3.0）</p>
+    </section>
+    <div class="footer">
+      <div class="wrap">
+        <p>© <span id="yr">2026</span> 呂奕廷 Yi-Ting Lu</p>
+        <p><a href="en/" hreflang="en" lang="en">English version</a></p>
+      </div>
     </div>
   </footer>
 
