@@ -457,4 +457,3 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: 0; text-wrap: balance; }
 .todo { display: inline-block; background: var(--gold-tint); color: var(--gold); border: 1px dashed var(--gold); font-size: 12px; line-height: 1.4; padding: 0 6px; border-radius: 4px; margin-left: 4px; vertical-align: middle; font-weight: 500; }
 .project__next { font-size: 14px; color: var(--muted); border-left: 2px solid var(--gold); padding-left: 12px; }
 #r-rve .project__media img { max-width: 440px; margin-inline: auto; }
-.about--nophoto { grid-template-columns: minmax(0, 1fr); max-width: 760px; }

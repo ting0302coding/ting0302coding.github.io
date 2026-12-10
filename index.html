@@ -81,10 +81,8 @@
           <p class="section__num">01</p>
           <h2 id="about-h">關於我</h2>
         </header>
-        <div class="about about--nophoto">
-          <!-- 有大頭照時：放 media/portrait.webp，在這裡加上
-               <img class="about__photo" src="media/portrait.webp" width="481" height="633" alt="呂奕廷的照片" loading="lazy">
-               並把 css/style.css 最後一行 .about--nophoto 的規則刪掉，再拿掉下面 div 的 about--nophoto -->
+        <div class="about">
+          <img class="about__photo" src="media/portrait.webp" width="600" height="790" alt="呂奕廷在雪地裡和國王企鵝合照，比著 YA" loading="lazy" decoding="async">
           <div class="prose">
             <p>我是臺大土木系大四學生，在<strong>陳俊杉教授研究室</strong>做計算力學專題。2026 年暑假參加研究室的 CAE 實習，和魏廷儒博士一起把方位感知深層材料網路（ODMN）寫成 Abaqus UMAT，用來模擬 AA6022-T4 鋁板的杯形引伸。</p>
             <p>這類問題的難處在於：板材軋延後，各方向的強度不一樣，傳統的 Mises 模型假設各方向相同，算不出這種差異；直接做晶體塑性全場模擬雖然準，但成形分析每個積分點都要算，計算量太大。ODMN 是兩者之間的折衷：用一個小型網路代表整個晶粒集合，保留方位資訊，速度卻快很多。</p>
