@@ -12,7 +12,8 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
   function syncThemeLabel() {
-    if (themeBtn) themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    var zh = (root.getAttribute('lang') || '').indexOf('zh') === 0;
+    if (themeBtn) themeBtn.setAttribute('aria-label', isDark() ? (zh ? '切換成淺色模式' : 'Switch to light mode') : (zh ? '切換成深色模式' : 'Switch to dark mode'));
   }
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
@@ -141,4 +142,18 @@
 
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
+  /* ---------- language switch: land on the same section ---------- */
+  var langLink = document.querySelector('a.lang');
+  if (langLink) {
+    langLink.addEventListener('click', function () {
+      var base = langLink.getAttribute('href').split('#')[0];
+      var marks = document.querySelectorAll('main section[id], main article[id], footer[id]');
+      var line = window.innerHeight * 0.4, current = '';
+      for (var i = 0; i < marks.length; i++) {
+        if (marks[i].getBoundingClientRect().top <= line) current = marks[i].id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+      langLink.setAttribute('href', current ? base + '#' + current : base);
+    });
+  }
 })();
