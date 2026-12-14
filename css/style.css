@@ -100,6 +100,13 @@ b, strong { font-weight: 600; }
 }
 .iconbtn:hover { text-decoration: none; background: color-mix(in srgb, var(--ink) 12%, transparent); }
 .iconbtn:active { transform: scale(0.94); }
+.savepage { display: inline-flex; align-items: center; gap: 5px; padding: 0 11px 0 9px; font: 500 12px/1 var(--mono); letter-spacing: .02em; }
+.savepage svg { width: 14px; height: 14px; flex: none; }
+.savepage__txt { min-width: 4ch; text-align: left; font-variant-numeric: tabular-nums; }
+.savepage[aria-busy="true"] { cursor: progress; }
+.savepage[aria-busy="true"] svg { animation: savepage-drop 1s var(--ease) infinite; }
+@keyframes savepage-drop { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(1.5px); } }
+@media (prefers-reduced-motion: reduce) { .savepage[aria-busy="true"] svg { animation: none; } }
 .theme { padding: 0; width: 32px; }
 .theme svg { width: 17px; height: 17px; }
 .theme__moon { display: none; }
@@ -193,7 +200,7 @@ html[lang="en"] .section__lede { line-height: 1.5; }
 
 /* ---------- 關於我 ---------- */
 .about { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
-.about__photo { width: 100%; aspect-ratio: 600 / 790; object-fit: cover; border-radius: var(--r); }
+.about__photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r); }
 .prose p + p { margin-top: 1em; }
 .prose { max-width: 40em; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 28px 0 0; padding: 0; }

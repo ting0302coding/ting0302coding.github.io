@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script>
     (function () {
       try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -38,6 +38,7 @@
         <li><a href="#cv">學經歷</a></li>
         <li><a href="#contact">聯絡</a></li>
       </ul>
+      <button class="iconbtn savepage" type="button" aria-label="下載 HTML：把整個網頁存成一個檔案" title="下載 HTML：把整個網頁（含圖片和影片）存成一個檔案，離線也能看"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.5h10"/></svg><span class="savepage__txt" aria-live="polite">HTML</span></button>
       <a class="iconbtn lang" href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
       <button class="iconbtn theme" type="button" aria-label="切換深色模式">
         <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
@@ -98,7 +99,7 @@
           <h2 class="section__title" id="about-h">關於我</h2>
         </header>
         <div class="about reveal">
-          <img class="about__photo" src="media/portrait.webp" width="600" height="790" alt="呂奕廷在雪地裡和國王企鵝合照，比著 YA" loading="lazy" decoding="async">
+          <img class="about__photo" src="media/portrait.webp?v=2" width="600" height="800" alt="呂奕廷的大頭照，穿深藍色西裝外套和白襯衫" loading="lazy" decoding="async">
           <div class="prose">
             <p>我是臺大土木系大四學生，2025 年 6 月起在<strong>陳俊杉教授研究室</strong>（CMMAi Lab）擔任大學部研究助理，做計算力學研究。2025、2026 兩年暑假都參加了 CAE 暑期實習；2026 年和魏廷儒博士一起把方位感知深層材料網路（ODMN）寫成 Abaqus UMAT，用來模擬 AA6022-T4 鋁板的杯形引伸。</p>
             <p>這類問題的難處在於：板材軋延後，各方向的強度不一樣，傳統的 Mises 模型假設各方向相同，算不出這種差異；直接做晶體塑性全場模擬雖然準，但成形分析每個積分點都要算，計算量太大。ODMN 是兩者之間的折衷：用一個小型網路代表整個晶粒集合，保留方位資訊，速度卻快很多。</p>
@@ -117,7 +118,7 @@
         <header class="section__head reveal">
           <p class="label label--accent">研究</p>
           <h2 class="section__title" id="research-h">把晶粒尺度的物理，<br>帶進板金成形模擬</h2>
-          <p class="section__lede">從實驗的織構資料出發，建立代表性體積元素（RVE），訓練 ODMN，再把它放進有限元素成形分析。每個專案都標了它在這條流程裡的位置；最後一個 3D IC 封裝的熱膨脹模擬屬於另一條線。</p>
+          <p class="section__lede">從實驗的織構資料出發，建立代表性體積元素（RVE），訓練 ODMN，再把它放進有限元素成形分析。每個專案都標了它在這條流程裡的位置；其中 3D IC 封裝的熱膨脹模擬屬於另一條線。</p>
         </header>
 
         <ol class="pipeline reveal" aria-label="研究流程">
@@ -178,6 +179,21 @@
             </div>
           </article>
 
+          <!-- 3D IC -->
+          <article class="proj reveal" id="r-3dic">
+            <figure class="proj__media">
+              <button class="zoom" type="button" aria-label="放大 Fig. 3"><img src="media/3dic-strain.webp" width="1600" height="503" alt="Abaqus 3D IC 熱膨脹模擬結果：左邊是堆疊組件的立體圖，右邊是剖面圖，顏色表示最大主應變" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 3</span>我的 Abaqus 結果。左：整個組件；右：剖面。顏色是最大主應變（E, Max. Principal，無因次），本例最大約 1.75×10⁻³。</figcaption>
+            </figure>
+            <div class="proj__grid proj__grid--solo">
+              <div>
+                <p class="proj__stage"><span class="stage">另一條線 · 電子封裝</span><span class="chip">2026 · 論文重現</span></p>
+                <h3>3D IC 封裝的熱膨脹模擬</h3>
+                <p class="proj__body">參考 Cheng 等人（2020，IEEE Access）的等效建模與子模型方法，在 Abaqus 重建堆疊式 3D IC 組件，包含堆疊晶片、矽穿孔（TSV）、底部填充膠（underfill）、微凸塊和中介層。我建立巨觀組件模型與網格，跑熱膨脹模擬，從組件和剖面兩個角度檢查應變分布，也完成了微觀材料模型的訓練。</p>
+              </div>
+            </div>
+          </article>
+
           <!-- 雙相鋼 -->
           <article class="proj reveal" id="r-dp">
             <div class="proj__grid">
@@ -193,8 +209,8 @@
               </dl>
             </div>
             <figure class="proj__fig proj__fig--narrow">
-              <button class="zoom" type="button" aria-label="放大 Fig. 3"><img src="media/dp-odmn-dns.webp" width="1600" height="677" alt="雙相鋼拉伸應力應變曲線：(a) 整體，DNS 圓點與 ODMN 曲線重疊；(b) 肥粒鐵與變韌鐵各相" loading="lazy" decoding="async"></button>
-              <figcaption><span class="figno">Fig. 3</span>雙相鋼單軸拉伸。(a) 整體應力應變，圓點是 DNS，曲線是 5 個不同訓練種子的 ODMN；(b) 肥粒鐵與變韌鐵各相的應力。</figcaption>
+              <button class="zoom" type="button" aria-label="放大 Fig. 4"><img src="media/dp-odmn-dns.webp" width="1600" height="677" alt="雙相鋼拉伸應力應變曲線：(a) 整體，DNS 圓點與 ODMN 曲線重疊；(b) 肥粒鐵與變韌鐵各相" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 4</span>雙相鋼單軸拉伸。(a) 整體應力應變，圓點是 DNS，曲線是 5 個不同訓練種子的 ODMN；(b) 肥粒鐵與變韌鐵各相的應力。</figcaption>
             </figure>
           </article>
 
@@ -213,24 +229,9 @@
               </dl>
             </div>
             <figure class="proj__fig">
-              <button class="zoom" type="button" aria-label="放大 Fig. 4"><img src="media/twip-stress.webp" width="2000" height="261" alt="7 個溫度下的真應力–真應變曲線，比較 DNS、ODMN 與論文" loading="lazy" decoding="async"></button>
-              <figcaption><span class="figno">Fig. 4</span>123 K 到 773 K 的真應力–真應變。實線：DNS；虛線：ODMN 平均；色帶：ODMN 最小–最大範圍；灰線與 ×：Wong（2016）的模擬與實驗。</figcaption>
+              <button class="zoom" type="button" aria-label="放大 Fig. 5"><img src="media/twip-stress.webp" width="2000" height="261" alt="7 個溫度下的真應力–真應變曲線，比較 DNS、ODMN 與論文" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 5</span>123 K 到 773 K 的真應力–真應變。實線：DNS；虛線：ODMN 平均；色帶：ODMN 最小–最大範圍；灰線與 ×：Wong（2016）的模擬與實驗。</figcaption>
             </figure>
-          </article>
-
-          <!-- 3D IC -->
-          <article class="proj reveal" id="r-3dic">
-            <figure class="proj__media">
-              <button class="zoom" type="button" aria-label="放大 Fig. 5"><img src="media/3dic-strain.webp" width="1600" height="503" alt="Abaqus 3D IC 熱膨脹模擬結果：左邊是堆疊組件的立體圖，右邊是剖面圖，顏色表示最大主應變" loading="lazy" decoding="async"></button>
-              <figcaption><span class="figno">Fig. 5</span>我的 Abaqus 結果。左：整個組件；右：剖面。顏色是最大主應變（E, Max. Principal，無因次），本例最大約 1.75×10⁻³。</figcaption>
-            </figure>
-            <div class="proj__grid proj__grid--solo">
-              <div>
-                <p class="proj__stage"><span class="stage">另一條線 · 電子封裝</span><span class="chip">2026 · 論文重現</span></p>
-                <h3>3D IC 封裝的熱膨脹模擬</h3>
-                <p class="proj__body">參考 Cheng 等人（2020，IEEE Access）的等效建模與子模型方法，在 Abaqus 重建堆疊式 3D IC 組件，包含堆疊晶片、矽穿孔（TSV）、底部填充膠（underfill）、微凸塊和中介層。我建立巨觀組件模型與網格，跑熱膨脹模擬，從組件和剖面兩個角度檢查應變分布，也完成了微觀材料模型的訓練。</p>
-              </div>
-            </div>
           </article>
         </div>
 
@@ -383,6 +384,6 @@
     <img alt="">
   </dialog>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>

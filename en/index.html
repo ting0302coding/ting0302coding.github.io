@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500&text=%E5%91%82%E5%A5%95%E5%BB%B7%E4%B8%AD%E6%96%87%E7%89%88&display=swap" rel="stylesheet">
   <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=4">
   <script>
     (function () {
       try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -39,6 +39,7 @@
         <li><a href="#cv">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="iconbtn savepage" type="button" aria-label="Download HTML: save the whole page as one file" title="Download HTML: save the whole page, with images and videos, as one file you can open offline"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 2.5v7.2M4.9 6.8 8 9.9l3.1-3.1M3 12.5h10"/></svg><span class="savepage__txt" aria-live="polite">HTML</span></button>
       <a class="iconbtn lang" href="../" hreflang="zh-Hant" lang="zh-Hant" aria-label="切換成中文版">中文</a>
       <button class="iconbtn theme" type="button" aria-label="Toggle dark mode">
         <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
@@ -99,7 +100,7 @@
           <h2 class="section__title" id="about-h">About me</h2>
         </header>
         <div class="about reveal">
-          <img class="about__photo" src="../media/portrait.webp" width="600" height="790" alt="Yi-Ting Lu in the snow with king penguins, making a peace sign" loading="lazy" decoding="async">
+          <img class="about__photo" src="../media/portrait.webp?v=2" width="600" height="800" alt="Portrait of Yi-Ting Lu in a navy blazer and white shirt" loading="lazy" decoding="async">
           <div class="prose">
             <p>I am a senior in Civil Engineering at National Taiwan University. Since June 2025 I have been an undergraduate research assistant in computational mechanics in <strong>Prof. Chuin-Shan Chen's group</strong> (CMMAi Lab), and I joined the CAE summer internship in both 2025 and 2026. In the 2026 internship I worked with Dr. Ting-Ju Wei to implement the orientation-aware deep material network (ODMN) as an Abaqus UMAT and used it to simulate cup drawing of AA6022-T4 aluminum sheet.</p>
             <p>The difficulty is that rolled sheet is not equally strong in every direction. The classical von Mises model assumes it is, so it cannot capture this difference. Full-field crystal plasticity is accurate, but a forming analysis would have to run it at every integration point, which is far too expensive. ODMN sits between the two: a small network represents the whole grain aggregate and keeps the orientation information, while running much faster.</p>
@@ -118,7 +119,7 @@
         <header class="section__head reveal">
           <p class="label label--accent">Research</p>
           <h2 class="section__title" id="research-h">Bringing grain-scale physics into sheet forming simulation.</h2>
-          <p class="section__lede">Starting from measured texture data, I build representative volume elements (RVEs), train ODMNs, and embed them in finite element forming analyses. Each project below is tagged with its place in that pipeline; the last one, a thermal-expansion simulation of a 3D IC package, is a separate line of work.</p>
+          <p class="section__lede">Starting from measured texture data, I build representative volume elements (RVEs), train ODMNs, and embed them in finite element forming analyses. Each project below is tagged with its place in that pipeline; the thermal-expansion simulation of a 3D IC package is a separate line of work.</p>
         </header>
 
         <ol class="pipeline reveal" aria-label="Research pipeline">
@@ -179,6 +180,21 @@
             </div>
           </article>
 
+          <!-- 3D IC -->
+          <article class="proj reveal" id="r-3dic">
+            <figure class="proj__media">
+              <button class="zoom" type="button" aria-label="Enlarge Fig. 3"><img src="../media/3dic-strain.webp" width="1600" height="503" alt="Abaqus thermal-expansion results for a 3D IC: the stacked assembly on the left and a section view on the right, colored by maximum principal strain" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 3</span>My Abaqus results. Left: the full assembly. Right: a section view. Color shows maximum principal strain (E, Max. Principal, dimensionless), peaking at about 1.75×10⁻³ in this case.</figcaption>
+            </figure>
+            <div class="proj__grid proj__grid--solo">
+              <div>
+                <p class="proj__stage"><span class="stage">Separate line · Electronic packaging</span><span class="chip">2026 · Paper reproduction</span></p>
+                <h3>Thermal-expansion simulation of a 3D IC package</h3>
+                <p class="proj__body">Following the equivalent-modeling and sub-modeling study of Cheng et al. (2020, IEEE Access), I rebuilt a stacked 3D IC assembly in Abaqus: stacked dies, through-silicon vias (TSVs), underfill, microbumps and an interposer. I built the macroscopic assembly model and mesh, ran thermal-expansion simulations and inspected the strain field in assembly and section views. I also completed the microscale material-model training for the project.</p>
+              </div>
+            </div>
+          </article>
+
           <!-- Dual-phase steel -->
           <article class="proj reveal" id="r-dp">
             <div class="proj__grid">
@@ -194,8 +210,8 @@
               </dl>
             </div>
             <figure class="proj__fig proj__fig--narrow">
-              <button class="zoom" type="button" aria-label="Enlarge Fig. 3"><img src="../media/dp-odmn-dns.webp" width="1600" height="677" alt="Tensile stress–strain curves of dual-phase steel: (a) overall, with DNS circles on the ODMN curves; (b) ferrite and bainite phases" loading="lazy" decoding="async"></button>
-              <figcaption><span class="figno">Fig. 3</span>Uniaxial tension of dual-phase steel. (a) Overall stress–strain; circles are DNS, curves are ODMNs from five training seeds. (b) Stress in the ferrite and bainite phases.</figcaption>
+              <button class="zoom" type="button" aria-label="Enlarge Fig. 4"><img src="../media/dp-odmn-dns.webp" width="1600" height="677" alt="Tensile stress–strain curves of dual-phase steel: (a) overall, with DNS circles on the ODMN curves; (b) ferrite and bainite phases" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 4</span>Uniaxial tension of dual-phase steel. (a) Overall stress–strain; circles are DNS, curves are ODMNs from five training seeds. (b) Stress in the ferrite and bainite phases.</figcaption>
             </figure>
           </article>
 
@@ -214,24 +230,9 @@
               </dl>
             </div>
             <figure class="proj__fig">
-              <button class="zoom" type="button" aria-label="Enlarge Fig. 4"><img src="../media/twip-stress.webp" width="2000" height="261" alt="True stress–true strain curves at seven temperatures comparing DNS, ODMN and the paper" loading="lazy" decoding="async"></button>
-              <figcaption><span class="figno">Fig. 4</span>True stress–true strain from 123 K to 773 K. Solid: DNS. Dashed: ODMN mean. Band: ODMN min–max range. Grey lines and ×: simulation and experiment of Wong (2016). Plot labels are in Chinese.</figcaption>
+              <button class="zoom" type="button" aria-label="Enlarge Fig. 5"><img src="../media/twip-stress.webp" width="2000" height="261" alt="True stress–true strain curves at seven temperatures comparing DNS, ODMN and the paper" loading="lazy" decoding="async"></button>
+              <figcaption><span class="figno">Fig. 5</span>True stress–true strain from 123 K to 773 K. Solid: DNS. Dashed: ODMN mean. Band: ODMN min–max range. Grey lines and ×: simulation and experiment of Wong (2016). Plot labels are in Chinese.</figcaption>
             </figure>
-          </article>
-
-          <!-- 3D IC -->
-          <article class="proj reveal" id="r-3dic">
-            <figure class="proj__media">
-              <button class="zoom" type="button" aria-label="Enlarge Fig. 5"><img src="../media/3dic-strain.webp" width="1600" height="503" alt="Abaqus thermal-expansion results for a 3D IC: the stacked assembly on the left and a section view on the right, colored by maximum principal strain" loading="lazy" decoding="async"></button>
-              <figcaption><span class="figno">Fig. 5</span>My Abaqus results. Left: the full assembly. Right: a section view. Color shows maximum principal strain (E, Max. Principal, dimensionless), peaking at about 1.75×10⁻³ in this case.</figcaption>
-            </figure>
-            <div class="proj__grid proj__grid--solo">
-              <div>
-                <p class="proj__stage"><span class="stage">Separate line · Electronic packaging</span><span class="chip">2026 · Paper reproduction</span></p>
-                <h3>Thermal-expansion simulation of a 3D IC package</h3>
-                <p class="proj__body">Following the equivalent-modeling and sub-modeling study of Cheng et al. (2020, IEEE Access), I rebuilt a stacked 3D IC assembly in Abaqus: stacked dies, through-silicon vias (TSVs), underfill, microbumps and an interposer. I built the macroscopic assembly model and mesh, ran thermal-expansion simulations and inspected the strain field in assembly and section views. I also completed the microscale material-model training for the project.</p>
-              </div>
-            </div>
           </article>
         </div>
 
@@ -384,6 +385,6 @@
     <img alt="">
   </dialog>
 
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.js?v=4" defer></script>
 </body>
 </html>

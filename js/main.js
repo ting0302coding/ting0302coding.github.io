@@ -121,6 +121,92 @@
     box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.lightbox__close')) box.close(); });
   }
 
+  /* ---------- 一鍵下載整個網頁：樣式、程式、圖片、影片都包進一個 HTML 檔 ---------- */
+  var saveBtn = document.querySelector('.savepage');
+  if (saveBtn && window.fetch && window.Promise && window.DOMParser && window.FileReader) {
+    var saveTxt = saveBtn.querySelector('.savepage__txt');
+    var saveIdle = saveTxt.textContent;
+    var saving = false;
+    var get = function (url, asText) {
+      return fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(r.status + ' ' + url);
+        return asText ? r.text() : r.blob();
+      });
+    };
+    var toDataURL = function (blob) {
+      return new Promise(function (ok, fail) {
+        var fr = new FileReader();
+        fr.onload = function () { ok(fr.result); };
+        fr.onerror = fail;
+        fr.readAsDataURL(blob);
+      });
+    };
+    var saveDone = function (msg) {
+      saveTxt.textContent = msg;
+      saveBtn.removeAttribute('aria-busy');
+      setTimeout(function () { saveTxt.textContent = saveIdle; saving = false; }, 2200);
+    };
+    saveBtn.addEventListener('click', function () {
+      if (saving) return;
+      saving = true;
+      saveBtn.setAttribute('aria-busy', 'true');
+      saveTxt.textContent = '0%';
+      var base = location.href.split('#')[0];
+      var abs = function (u) { return new URL(u, base).href; };
+      get(base, true).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var jobs = [];
+        doc.querySelectorAll('.savepage').forEach(function (el) { el.remove(); });
+        doc.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
+          var href = link.getAttribute('href');
+          if (/^https?:/.test(href)) return; /* Google Fonts 保留線上連結；離線時改用系統字型 */
+          jobs.push(get(abs(href), true).then(function (css) {
+            var st = doc.createElement('style');
+            st.textContent = css;
+            link.replaceWith(st);
+          }));
+        });
+        doc.querySelectorAll('script[src]').forEach(function (sc) {
+          jobs.push(get(abs(sc.getAttribute('src')), true).then(function (js) {
+            var st = doc.createElement('script');
+            st.textContent = js.replace(/<\/script/gi, '<\\/script');
+            sc.replaceWith(st);
+          }));
+        });
+        [['img', 'src'], ['video', 'poster'], ['source', 'src'], ['link[rel="icon"]', 'href']].forEach(function (pair) {
+          doc.querySelectorAll(pair[0]).forEach(function (el) {
+            var v = el.getAttribute(pair[1]);
+            if (!v || /^(data:|https?:)/.test(v)) return;
+            jobs.push(get(abs(v)).then(toDataURL).then(function (d) { el.setAttribute(pair[1], d); }));
+          });
+        });
+        doc.querySelectorAll('a[href]').forEach(function (a) {
+          var h = a.getAttribute('href');
+          if (!/^(#|mailto:|https?:)/.test(h)) a.setAttribute('href', abs(h));
+        });
+        var done = 0;
+        jobs.forEach(function (j) {
+          j.then(function () { done++; saveTxt.textContent = Math.round(done / jobs.length * 100) + '%'; });
+        });
+        return Promise.all(jobs).then(function () { return doc; });
+      }).then(function (doc) {
+        var out = '<!doctype html>\n' + doc.documentElement.outerHTML;
+        var url = URL.createObjectURL(new Blob([out], { type: 'text/html;charset=utf-8' }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = zh ? '呂奕廷-個人網站.html' : 'Yi-Ting-Lu-website.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+        saveDone(zh ? '完成' : 'Done');
+      }).catch(function (err) {
+        if (window.console) console.error(err);
+        saveDone(zh ? '失敗' : 'Failed');
+      });
+    });
+  }
+
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = String(new Date().getFullYear());
 })();
