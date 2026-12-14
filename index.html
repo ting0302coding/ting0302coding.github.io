@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>
     (function () {
       try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -76,18 +76,6 @@
             <button class="vidctl" type="button" aria-pressed="true" aria-label="播放影片"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8L12.4 7z"/></svg></button>
           </div>
           <figcaption class="caption"><span class="label">動畫</span><span>深層材料網路（DMN）的原理：用一棵二元樹代替昂貴的全場 RVE 模擬，應變往下分配、應力往上平均。自行繪製的示意動畫。</span></figcaption>
-        </figure>
-
-        <!-- 招牌：制耳曲線（示意） -->
-        <figure class="ear reveal" aria-label="示意圖：杯形引伸後杯口高度隨角度變化的四耳曲線，實線是 FE-ODMN，虛線是實驗">
-          <svg viewBox="0 0 1000 124" preserveAspectRatio="none" aria-hidden="true">
-            <line class="ear__axis" x1="40" y1="102" x2="960" y2="102"/>
-            <g class="ear__axis"><line x1="40" y1="98" x2="40" y2="106"/><line x1="270" y1="98" x2="270" y2="106"/><line x1="500" y1="98" x2="500" y2="106"/><line x1="730" y1="98" x2="730" y2="106"/><line x1="960" y1="98" x2="960" y2="106"/></g>
-            <path class="ear__exp" d="M40 33.2L50 35.0L59 38.5L69 43.4L78 49.4L88 56.2L98 63.2L107 70.1L117 76.4L126 81.7L136 85.6L145 88.0L155 88.8L165 87.8L174 85.2L184 81.3L193 76.4L203 70.7L212 64.8L222 59.0L232 53.8L241 49.6L251 46.6L260 45.1L270 45.2L280 46.9L289 50.1L299 54.5L308 59.8L318 65.7L328 71.7L337 77.4L347 82.4L356 86.3L366 88.7L375 89.6L385 88.8L395 86.2L404 82.1L414 76.7L423 70.4L433 63.4L442 56.3L452 49.5L462 43.4L471 38.5L481 35.0L490 33.2L500 33.2L510 35.0L519 38.5L529 43.4L538 49.4L548 56.2L558 63.2L567 70.1L577 76.4L586 81.7L596 85.6L605 88.0L615 88.8L625 87.8L634 85.2L644 81.3L653 76.4L663 70.7L672 64.8L682 59.0L692 53.8L701 49.6L711 46.6L720 45.1L730 45.2L740 46.9L749 50.1L759 54.5L768 59.8L778 65.7L788 71.7L797 77.4L807 82.4L816 86.3L826 88.7L835 89.6L845 88.8L855 86.2L864 82.1L874 76.7L883 70.4L893 63.4L902 56.3L912 49.5L922 43.4L931 38.5L941 35.0L950 33.2L960 33.2"/>
-            <path class="ear__sim" d="M40 36.0L50 36.8L59 39.1L69 42.7L78 47.5L88 53.1L98 59.2L107 65.3L117 71.0L126 76.0L136 80.0L145 82.7L155 84.0L165 83.8L174 82.1L184 79.1L193 75.0L203 70.1L212 64.8L222 59.5L232 54.5L241 50.1L251 46.8L260 44.7L270 44.0L280 44.7L289 46.8L299 50.1L308 54.5L318 59.5L328 64.8L337 70.1L347 75.0L356 79.1L366 82.1L375 83.8L385 84.0L395 82.7L404 80.0L414 76.0L423 71.0L433 65.3L442 59.2L452 53.1L462 47.5L471 42.7L481 39.1L490 36.8L500 36.0L510 36.8L519 39.1L529 42.7L538 47.5L548 53.1L558 59.2L567 65.3L577 71.0L586 76.0L596 80.0L605 82.7L615 84.0L625 83.8L634 82.1L644 79.1L653 75.0L663 70.1L672 64.8L682 59.5L692 54.5L701 50.1L711 46.8L720 44.7L730 44.0L740 44.7L749 46.8L759 50.1L768 54.5L778 59.5L788 64.8L797 70.1L807 75.0L816 79.1L826 82.1L835 83.8L845 84.0L855 82.7L864 80.0L874 76.0L883 71.0L893 65.3L902 59.2L912 53.1L922 47.5L931 42.7L941 39.1L950 36.8L960 36.0"/>
-          </svg>
-          <div class="ear__ticks label" aria-hidden="true"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div>
-          <figcaption class="label"><span>杯口高度 vs. 與軋延方向夾角（示意）</span><span class="key">FE-ODMN</span><span class="key key--exp">實驗</span></figcaption>
         </figure>
       </div>
     </section>

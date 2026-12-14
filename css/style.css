@@ -2,8 +2,7 @@
    呂奕廷個人網站 — 樣式（第三版）
    方向：frontend-design × apple-design
    - 克制：系統字體做內文、半透明導覽列、按下即回饋、尊重減少動態效果
-   - 個性：從研究本身取材。招牌元素是「制耳曲線」分隔線
-     （杯高對角度的四耳曲線，實線＝FE-ODMN、虛線＝實驗，同論文 Fig. 1 圖例），
+   - 個性：從研究本身取材。研究流程條、專案卡片標出流程位置，
      數字與圖號用等寬字，像模擬輸出的讀數。
    ========================================================= */
 
@@ -168,26 +167,6 @@ html[lang="en"] .hero__lede { line-height: 1.5; }
 .vidctl[aria-pressed="true"] .i-play { display: block; }
 .vidctl[aria-pressed="true"] .i-pause { display: none; }
 
-/* ---------- 招牌：制耳曲線分隔線 ---------- */
-.ear { margin: 0; padding: 56px 0 0; }
-.ear svg { display: block; width: 100%; height: clamp(72px, 11vw, 124px); overflow: visible; }
-.ear__sim { fill: none; stroke: var(--accent); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.ear__exp { fill: none; stroke: var(--exp); stroke-width: 1.6; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
-.ear__axis { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.ear__ticks { position: relative; height: 18px; margin-top: 4px; }
-.ear__ticks span { position: absolute; top: 0; transform: translateX(-50%); }
-.ear__ticks span:nth-child(1) { left: 4%; } .ear__ticks span:nth-child(2) { left: 27%; }
-.ear__ticks span:nth-child(3) { left: 50%; } .ear__ticks span:nth-child(4) { left: 73%; }
-.ear__ticks span:nth-child(5) { left: 96%; }
-.ear figcaption { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
-.ear figcaption > span:first-child { margin-right: auto; }
-.key { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
-.key::before { content: ""; width: 24px; border-top: 2.2px solid var(--accent); }
-.key--exp::before { border-top: 1.6px dashed var(--exp); }
-/* 進場：曲線由左往右畫出來（像衝程把杯子拉出來） */
-.js .ear.reveal { opacity: 1; transform: none; }
-.js .ear.reveal svg { clip-path: inset(-10px 100% -10px 0); transition: clip-path 1.6s var(--ease) .1s; }
-.js .ear.reveal.is-in svg { clip-path: inset(-10px 0 -10px 0); }
 
 /* ---------- 區塊 ---------- */
 .section { padding: 104px 0; }
@@ -314,7 +293,6 @@ html[lang="en"] .contact__title { font-weight: 600; letter-spacing: -0.025em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .js .ear.reveal svg { clip-path: none; transition: none; }
   .zoom:hover img { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -350,9 +328,6 @@ html[lang="en"] .contact__title { font-weight: 600; letter-spacing: -0.025em; }
   .hero__media { margin-top: 36px; }
   .caption { flex-direction: column; gap: 2px; font-size: 13px; }
 
-  .ear { padding-top: 36px; }
-  .ear__ticks { font-size: 11px; }
-  .ear figcaption > span:first-child { flex-basis: 100%; }
   .section { padding: 72px 0; }
   .section__head { margin-bottom: 32px; }
   .section__lede { font-size: 16.5px; }
